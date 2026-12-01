@@ -81,7 +81,7 @@ h3{font-size:1.15rem;font-weight:700;font-stretch:90%;line-height:1.2}
 .note{font-size:.9rem;color:var(--muted)}
 
 /* title slide */
-.hero h1{font-size:clamp(3rem,9vw,6.4rem);font-weight:900;font-stretch:72%;line-height:.9;letter-spacing:-.02em;max-width:12ch}
+.hero h1{font-size:clamp(2.8rem,7.5vw,5.4rem);font-weight:900;font-stretch:72%;line-height:.9;letter-spacing:-.02em;max-width:12ch}
 .hero h1 em{font-style:normal;color:var(--co-ink)}
 .lede{font-size:clamp(1.1rem,1.6vw,1.3rem);max-width:56ch;margin:18px 0 0}
 .meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin:22px 0 0;padding:0;list-style:none}
@@ -94,6 +94,22 @@ h3{font-size:1.15rem;font-weight:700;font-stretch:90%;line-height:1.2}
 .pillar b{font-family:var(--f-display);font-stretch:88%;font-size:1.1rem;display:block;color:var(--c)}
 .pillar span{font-size:.92rem;color:var(--muted)}
 
+/* title diagram */
+.sld{margin:22px 0 0;overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.sld svg{display:block;min-width:660px;width:100%;height:auto}
+.sld text{font-family:var(--f-mono);font-size:12px;fill:var(--muted);letter-spacing:.04em}
+.sld .t-strong{fill:var(--ink);font-weight:600}
+.sld .t-big{font-family:var(--f-display);font-size:22px;font-weight:800;fill:var(--ink);letter-spacing:0}
+.sld .ac{fill:none;stroke:var(--il);stroke-width:2.5}
+.sld .dc{fill:none;stroke:var(--co);stroke-width:3}
+.sld .dc-dash{fill:none;stroke:var(--co);stroke-width:3;stroke-dasharray:10 7}
+.sld .box{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.sld .rack{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
+.sld .slot{stroke:var(--line);stroke-width:2}
+.sld .sep{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}
+.flow{animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-34}}
+@media (prefers-reduced-motion: reduce){.flow{animation:none}}
 /* team */
 .team{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
 .person{display:flex;gap:12px;align-items:center}
@@ -189,11 +205,34 @@ h3{font-size:1.15rem;font-weight:700;font-stretch:90%;line-height:1.2}
     <div class="head"><p class="kicker mono">Business Without Borders · Assignment #1, Part 2</p><span class="time">0:00–0:20</span></div>
     <h1>Step down the <em>voltage.</em></h1>
     <p class="lede">SolarEdge's solid-state transformer turns grid power into the 800-volt DC that AI racks need. To sell it in Colombia, an Israeli team has to convert its own style too: direct and fast becomes patient and personal.</p>
-    <ul class="meta">
-      <li><span class="mono">Company</span><b>SolarEdge Technologies</b></li>
-      <li><span class="mono">Product</span><b>SST for AI data centers</b></li>
-      <li><span class="mono">Route</span><b>Israel → Colombia (Bogotá)</b></li>
-    </ul>
+    <figure class="sld" aria-label="Diagram: the SST converts medium-voltage AC to 800 volt DC; the team converts Israeli directness into Colombian trust.">
+      <svg viewBox="0 0 960 236" role="img">
+        <text x="24" y="30" class="t-strong">GRID · MV AC 13.8–34.5 kV</text>
+        <path class="ac" d="M24 72 Q41.5 44 59 72 T94 72 T129 72 T164 72 T199 72 T234 72 T269 72 T304 72"/>
+        <rect class="box" x="322" y="40" width="156" height="64" rx="4"/>
+        <text x="400" y="70" text-anchor="middle" class="t-big">SST</text>
+        <text x="400" y="91" text-anchor="middle">target &gt;99% eff.</text>
+        <text x="498" y="30" class="t-strong">800 VDC BUS</text>
+        <line class="dc" x1="478" y1="66" x2="770" y2="66"/>
+        <line class="dc-dash flow" x1="478" y1="79" x2="770" y2="79"/>
+        <g>
+          <rect class="rack" x="786" y="36" width="46" height="74" rx="2"/><line class="slot" x1="794" y1="52" x2="824" y2="52"/><line class="slot" x1="794" y1="66" x2="824" y2="66"/><line class="slot" x1="794" y1="80" x2="824" y2="80"/><line class="slot" x1="794" y1="94" x2="824" y2="94"/>
+          <rect class="rack" x="840" y="36" width="46" height="74" rx="2"/><line class="slot" x1="848" y1="52" x2="878" y2="52"/><line class="slot" x1="848" y1="66" x2="878" y2="66"/><line class="slot" x1="848" y1="80" x2="878" y2="80"/><line class="slot" x1="848" y1="94" x2="878" y2="94"/>
+          <rect class="rack" x="894" y="36" width="46" height="74" rx="2"/><line class="slot" x1="902" y1="52" x2="932" y2="52"/><line class="slot" x1="902" y1="66" x2="932" y2="66"/><line class="slot" x1="902" y1="80" x2="932" y2="80"/><line class="slot" x1="902" y1="94" x2="932" y2="94"/>
+        </g>
+        <text x="863" y="30" text-anchor="middle" class="t-strong">AI RACKS</text>
+
+        <line class="sep" x1="24" y1="128" x2="940" y2="128"/>
+
+        <text x="24" y="158" class="t-strong">TEL AVIV · DUGRI, FAST, DIRECT</text>
+        <path class="ac" d="M24 196 L44 176 L64 216 L84 172 L104 220 L124 176 L144 214 L164 170 L184 218 L204 178 L224 212 L244 172 L264 220 L284 178 L304 196"/>
+        <rect class="box" x="322" y="164" width="156" height="64" rx="4"/>
+        <text x="400" y="194" text-anchor="middle" class="t-big">YOU</text>
+        <text x="400" y="215" text-anchor="middle">the converter</text>
+        <text x="498" y="158" class="t-strong">BOGOTÁ · CONFIANZA, TIME, PEOPLE</text>
+        <path class="dc" d="M478 196 Q528 186 578 196 T678 196 T778 196 T878 196 T940 196"/>
+      </svg>
+    </figure>
     <nav class="pillars" aria-label="Assignment parts">
       <a class="pillar" href="#company" style="--c:var(--il)"><b>Company</b><span>Team names, photos, simulated roles</span></a>
       <a class="pillar" href="#product" style="--c:var(--ok)"><b>Product</b><span>Why this Israeli company + the SST</span></a>
