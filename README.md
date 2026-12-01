@@ -5,7 +5,7 @@ Business Without Borders (Reichman University, Arison School of Business), Assig
 A 3–5 minute pitch for selling SolarEdge's solid-state transformer (SST) for AI data centers from Israel into Colombia, with business-culture tips.
 
 - **Pitch (6 slides):** https://annanlerner.github.io/sst-colombia-briefing/
-- **Video (30 s):** [watch online](https://annanlerner.github.io/sst-colombia-briefing/sst-colombia.mp4) · [file in this repo](docs/sst-colombia.mp4)
+- **Video (35 s):** [watch online](https://annanlerner.github.io/sst-colombia-briefing/sst-colombia.mp4) · [file in this repo](docs/sst-colombia.mp4)
 - **Notes & sources:** https://annanlerner.github.io/sst-colombia-briefing/notes.html
 - **Team:** Esti Yudke, Amit Harlev, Alexandre Knof, Anna Lerner, Ilan Fisher.
 
