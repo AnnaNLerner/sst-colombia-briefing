@@ -4,858 +4,342 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SST Colombia Briefing</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Assignment #1 Part 2: SolarEdge's solid-state transformer for AI data centers, pitched from Israel to Colombia, with business-culture tips.">
+<meta name="description" content="A 3-5 minute pitch: SolarEdge's solid-state transformer for AI data centers, from Israel to Colombia, with business-culture tips.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-/* Layout: a single-line power diagram turned into a deck. Each section is a "slide" on one scrolling page,
-   with a sticky control bar (counter, prev/next, listen). AC side = Israel blue, DC side = Colombia gold. */
+/* Layout: a six-slide pitch deck on one page, one slide per screen. The three assignment parts
+   keep the course's colors: Company = blue, Product = green, Culture tips = gold. */
 :root{
-  --bg:#F3F5F8;
-  --surface:#FFFFFF;
-  --ink:#0E1A2B;
-  --muted:#56637A;
-  --line:#D5DCE6;
-  --il:#1C5CCB;          /* Israel / AC side */
-  --il-soft:#E3ECFB;
-  --co:#E3A300;          /* Colombia / DC side: fills and bars */
-  --co-ink:#8C5D00;      /* Colombia gold, text-safe */
-  --co-soft:#FBF1D6;
-  --ok:#1E7A52;
-  --no:#B93A26;
-  --todo:#7A4FC8;
-  --todo-soft:#F1EAFD;
+  --bg:#F3F5F8; --surface:#FFFFFF; --ink:#0E1A2B; --muted:#56637A; --line:#D5DCE6;
+  --il:#1C5CCB; --il-soft:#E3ECFB;
+  --co:#E3A300; --co-ink:#8C5D00; --co-soft:#FBF1D6;
+  --ok:#1E7A52; --ok-soft:#DFF1E8; --no:#B93A26;
+  --todo:#7A4FC8; --todo-soft:#F1EAFD;
+  --film:#00082E;
   --f-display:"Archivo","Arial Narrow",system-ui,sans-serif;
   --f-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
-  --step--1:.875rem; --step-0:1.0625rem; --step-1:1.25rem; --step-2:1.6rem; --step-3:clamp(1.9rem,4.2vw,2.8rem); --step-4:clamp(2.6rem,7.5vw,5.2rem);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#0A111D; --surface:#111B2B; --ink:#E6ECF5; --muted:#97A5BB; --line:#233148;
     --il:#6FA1FF; --il-soft:#15264A; --co:#F2BC2E; --co-ink:#F2BC2E; --co-soft:#2E2510;
-    --ok:#4CC38A; --no:#F07A63; --todo:#B79BFF; --todo-soft:#221A38; color-scheme:dark;
+    --ok:#4CC38A; --ok-soft:#10291F; --no:#F07A63; --todo:#B79BFF; --todo-soft:#221A38; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0A111D; --surface:#111B2B; --ink:#E6ECF5; --muted:#97A5BB; --line:#233148;
   --il:#6FA1FF; --il-soft:#15264A; --co:#F2BC2E; --co-ink:#F2BC2E; --co-soft:#2E2510;
-  --ok:#4CC38A; --no:#F07A63; --todo:#B79BFF; --todo-soft:#221A38; color-scheme:dark;
+  --ok:#4CC38A; --ok-soft:#10291F; --no:#F07A63; --todo:#B79BFF; --todo-soft:#221A38; color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+html{scroll-behavior:smooth;scroll-padding-top:56px;scroll-snap-type:y proximity}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:var(--step-0);line-height:1.6;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
 a{color:var(--il);text-underline-offset:2px}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--co);outline-offset:2px;border-radius:3px}
-.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.mono{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
-sup a{font-family:var(--f-mono);font-size:.68rem;text-decoration:none;padding:0 1px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--co);outline-offset:2px;border-radius:3px}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono);font-size:.76rem;letter-spacing:.07em;text-transform:uppercase}
+sup a{font-family:var(--f-mono);font-size:.66rem;text-decoration:none}
 
-/* ---------- control bar ---------- */
+/* bar */
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
 .bar .wrap{display:flex;align-items:center;gap:12px;min-height:56px}
-.bar-title{font-family:var(--f-display);font-stretch:80%;font-weight:700;font-size:1rem;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.bar-title{font-family:var(--f-display);font-stretch:80%;font-weight:700;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
 .bar-title span{color:var(--muted);font-weight:500}
+.dots{display:flex;gap:6px}
+.dots a{width:28px;height:6px;border-radius:3px;background:var(--line);display:block}
+.dots a[data-p="company"]{--c:var(--il)} .dots a[data-p="product"]{--c:var(--ok)} .dots a[data-p="culture"]{--c:var(--co)} .dots a{--c:var(--ink)}
+.dots a[aria-current="true"]{background:var(--c)}
 .ctrl{display:flex;align-items:center;gap:6px;flex-shrink:0}
-.btn{font:600 .85rem/1 var(--f-body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px;padding:8px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn{font:600 .85rem/1 var(--f-body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px;padding:8px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
 .btn:hover{border-color:var(--ink)}
-.btn[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
-.counter{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);min-width:4.2em;text-align:center;font-variant-numeric:tabular-nums}
-.toc{position:relative}
-.toc summary{list-style:none}
-.toc summary::-webkit-details-marker{display:none}
-.toc ol{position:absolute;right:0;top:calc(100% + 8px);margin:0;padding:8px;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;width:min(300px,86vw);max-height:70vh;overflow:auto;box-shadow:0 12px 32px rgb(0 0 0 / .14)}
-.toc li a{display:flex;gap:10px;padding:7px 8px;border-radius:5px;color:var(--ink);text-decoration:none;font-size:.92rem}
-.toc li a:hover,.toc li a[aria-current="true"]{background:var(--il-soft)}
-.toc li a b{font-family:var(--f-mono);font-weight:400;font-size:.75rem;color:var(--muted);padding-top:3px;min-width:1.6em}
-@media (max-width:560px){.bar-title span{display:none}.btn .lbl{display:none}}
+.counter{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);min-width:3.6em;text-align:center;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.bar-title span,.dots{display:none}}
 
-/* ---------- slides ---------- */
-.slide{padding-block:clamp(56px,9vw,96px);border-bottom:1px solid var(--line)}
+/* slides */
+.slide{min-height:calc(100svh - 56px);display:flex;align-items:center;padding-block:40px;border-bottom:1px solid var(--line);scroll-snap-align:start}
 .slide:nth-of-type(even){background:var(--surface)}
-.kicker{display:flex;align-items:center;gap:10px;color:var(--co-ink);margin:0 0 14px}
-.kicker::before{content:"";width:22px;height:2px;background:var(--co)}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.kicker{display:flex;align-items:center;gap:10px;margin:0 0 10px;color:var(--muted)}
+.kicker::before{content:"";width:26px;height:4px;border-radius:2px;background:var(--pc,var(--ink))}
+.slide[data-p="company"]{--pc:var(--il)} .slide[data-p="product"]{--pc:var(--ok)} .slide[data-p="culture"]{--pc:var(--co)}
+.time{font-family:var(--f-mono);font-size:.75rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
 h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
-h2{font-size:var(--step-3);font-weight:800;font-stretch:78%;line-height:1.05;letter-spacing:-.01em;max-width:22ch}
-h3{font-size:var(--step-1);font-weight:700;font-stretch:90%;line-height:1.2}
-.deck{font-size:var(--step-1);color:var(--muted);max-width:62ch;margin:14px 0 0;line-height:1.5}
-.body{max-width:66ch}
-.body p{margin:0 0 1em}
-.stack{display:grid;gap:clamp(28px,4vw,44px)}
+h2{font-size:clamp(1.9rem,3.6vw,2.9rem);font-weight:800;font-stretch:78%;line-height:1.04;letter-spacing:-.01em;max-width:24ch}
+h3{font-size:1.15rem;font-weight:700;font-stretch:90%;line-height:1.2}
 .grid{display:grid;gap:16px}
-.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
-.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
 .grid > *{min-width:0}
-.tile{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:18px 18px 16px}
-.slide:nth-of-type(odd) .tile{background:var(--surface)}
-.tile .mono{color:var(--muted);display:block;margin-bottom:6px}
-.tile p{margin:.4em 0 0}
-.tile ul{margin:.5em 0 0;padding-left:1.1em}
-.tile li{margin:.25em 0}
-.note{font-size:var(--step--1);color:var(--muted)}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.slide:nth-of-type(odd) .card{background:var(--surface)}
+.card p{margin:.3em 0 0}
+.note{font-size:.9rem;color:var(--muted)}
 
-/* ---------- hero ---------- */
-.hero{padding-block:clamp(48px,8vw,88px) clamp(40px,6vw,64px);border-bottom:1px solid var(--line);background:var(--bg)}
-.hero h1{font-size:var(--step-4);font-weight:900;font-stretch:72%;line-height:.92;letter-spacing:-.02em;max-width:12ch}
+/* title slide */
+.hero h1{font-size:clamp(3rem,9vw,6.4rem);font-weight:900;font-stretch:72%;line-height:.9;letter-spacing:-.02em;max-width:12ch}
 .hero h1 em{font-style:normal;color:var(--co-ink)}
-.lede{font-size:var(--step-1);max-width:58ch;margin:20px 0 0;line-height:1.5}
-.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 0;padding:0;list-style:none}
-.meta li{display:flex;flex-direction:column;gap:2px}
-.meta li .mono{color:var(--muted);font-size:.7rem}
-.meta li b{font-family:var(--f-display);font-stretch:88%;font-size:1.05rem}
-.motto{display:inline-flex;gap:10px;margin-top:26px;font-family:var(--f-mono);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
-.motto i{font-style:normal;color:var(--co-ink)}
-.sld{margin-top:clamp(32px,5vw,48px);overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
-.sld svg{display:block;min-width:660px;width:100%;height:auto}
-.sld text{font-family:var(--f-mono);font-size:12px;fill:var(--muted);letter-spacing:.04em}
-.sld .t-strong{fill:var(--ink);font-weight:600}
-.sld .t-big{font-family:var(--f-display);font-size:22px;font-weight:800;fill:var(--ink);letter-spacing:0}
-.sld .ac{fill:none;stroke:var(--il);stroke-width:2.5}
-.sld .dc{fill:none;stroke:var(--co);stroke-width:3}
-.sld .dc-dash{fill:none;stroke:var(--co);stroke-width:3;stroke-dasharray:10 7}
-.sld .box{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
-.sld .rack{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
-.sld .slot{stroke:var(--line);stroke-width:2}
-.sld .sep{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}
-.flow{animation:flow 1.6s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-34}}
-@media (prefers-reduced-motion: reduce){.flow{animation:none}}
+.lede{font-size:clamp(1.1rem,1.6vw,1.3rem);max-width:56ch;margin:18px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin:22px 0 0;padding:0;list-style:none}
+.meta li{display:flex;flex-direction:column}
+.meta .mono{color:var(--muted);font-size:.68rem}
+.meta b{font-family:var(--f-display);font-stretch:88%;font-size:1.05rem}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:28px}
+.pillar{display:block;min-width:0;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:8px;padding:12px 14px}
+.pillar:hover{border-color:var(--ink);border-top-color:var(--c)}
+.pillar b{font-family:var(--f-display);font-stretch:88%;font-size:1.1rem;display:block;color:var(--c)}
+.pillar span{font-size:.92rem;color:var(--muted)}
 
-/* ---------- team ---------- */
-.person{display:flex;gap:14px;align-items:flex-start}
-.avatar{flex-shrink:0;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:1.3rem;color:var(--ink);background:var(--il-soft);border:2px dashed var(--il)}
-.person:nth-child(even) .avatar{background:var(--co-soft);border-color:var(--co)}
-.person h3{font-size:1.1rem}
-.person .role{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--co-ink);margin:2px 0 6px}
-.person p{margin:0;font-size:.95rem;color:var(--muted)}
+/* team */
+.team{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.person{display:flex;gap:12px;align-items:center}
+.avatar{flex-shrink:0;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:800;color:var(--ink);background:var(--il-soft);border:2px dashed var(--il)}
+.person b{display:block;font-family:var(--f-display);font-stretch:90%;font-size:1.02rem}
+.person span{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.why{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.why li{padding-left:18px;position:relative}
+.why li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:3px;background:var(--pc)}
 
-/* ---------- criteria ---------- */
-.crit{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
-.crit:last-child{border-bottom:1px solid var(--line)}
-.pill{font-family:var(--f-mono);font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:4px;white-space:nowrap;margin-top:3px}
-.pill.yes{color:var(--ok);border:1px solid var(--ok)}
-.pill.part{color:var(--co-ink);border:1px solid var(--co)}
-.crit b{display:block}
-.crit span.d{color:var(--muted);font-size:.95rem}
+/* product */
+.video{margin:0;border-radius:10px;overflow:hidden;background:var(--film);aspect-ratio:16/9;max-width:100%;position:relative}
+.video video{display:block;width:100%;height:100%;object-fit:contain;background:var(--film)}
+.vfall{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:clamp(16px,3vw,32px);color:#FFFFFF;text-decoration:none;background:radial-gradient(110% 95% at 0% 0%, rgb(46 143 214 / .38), transparent 62%), var(--film)}
+.vfall svg{position:absolute;inset:0;width:100%;height:100%}
+.vfall .play{position:relative;display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;align-self:flex-start;background:#2E8FD6;border-radius:999px;padding:10px 18px}
+.vfall small{position:relative;color:#BFD3EA;font-size:.85rem}
+.specs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.spec{border-left:3px solid var(--ok);padding:2px 0 2px 12px}
+.spec .v{font-family:var(--f-display);font-stretch:80%;font-weight:800;font-size:1.45rem;line-height:1.1;display:block}
+.spec .mono{color:var(--muted);font-size:.68rem}
+.nums{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:560px){.nums{grid-template-columns:1fr}}
+.num .v{font-family:var(--f-display);font-weight:900;font-stretch:72%;font-size:clamp(1.8rem,3.4vw,2.4rem);line-height:1;display:block;font-variant-numeric:tabular-nums}
+.num .v.warn{color:var(--no)}
+.num p{font-size:.88rem;color:var(--muted);margin:.35em 0 0}
+.honest{border:1px solid var(--co);background:var(--co-soft);border-radius:8px;padding:12px 14px;font-size:.95rem}
 
-/* ---------- specs ---------- */
-.spec{border-left:3px solid var(--il);padding:4px 0 4px 14px}
-.spec.dcs{border-left-color:var(--co)}
-.spec .v{font-family:var(--f-display);font-stretch:80%;font-weight:800;font-size:var(--step-2);line-height:1.1;display:block}
-.spec .mono{color:var(--muted)}
-.chain{display:grid;gap:10px;margin:0;padding:0;list-style:none}
-.chain li{display:flex;gap:12px;align-items:baseline}
-.chain li .mono{min-width:3.2em;color:var(--muted)}
-.callout{border:1px solid var(--co);background:var(--co-soft);border-radius:8px;padding:16px 18px}
-.callout b{color:var(--co-ink)}
-
-/* ---------- numbers ---------- */
-.num .v{font-family:var(--f-display);font-weight:900;font-stretch:72%;font-size:clamp(2.2rem,5vw,3.2rem);line-height:1;display:block;font-variant-numeric:tabular-nums}
-.num .v small{font-size:.45em;font-weight:700;margin-left:2px}
-.num.warn .v{color:var(--no)}
-.timeline{list-style:none;margin:0;padding:0;display:grid;gap:0}
-.timeline li{display:grid;grid-template-columns:8.5em 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
-.timeline li:last-child{border-bottom:1px solid var(--line)}
-.timeline .mono{color:var(--muted);padding-top:3px}
-
-/* ---------- culture bars ---------- */
-.legend{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 8px}
-.legend span{display:inline-flex;align-items:center;gap:8px;font-weight:600}
-.legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
-.dims{display:grid;gap:0}
-.dim{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) minmax(0,1.1fr);gap:8px 24px;padding:16px 0;border-top:1px solid var(--line);align-items:center}
-.dim:last-child{border-bottom:1px solid var(--line)}
-.dim-name{font-weight:700;display:block}
-.dim-why{font-size:.88rem;color:var(--muted)}
-.bars{display:grid;gap:6px}
-.b{display:grid;grid-template-columns:1fr 2.4em;gap:8px;align-items:center}
-.b .track{height:12px;background:var(--line);border-radius:2px;overflow:hidden}
-.b .fill{height:100%;width:calc(var(--v) * 1%)}
-.b.il .fill{background:var(--il)}
-.b.co .fill{background:var(--co)}
-.b b{font-family:var(--f-mono);font-size:.85rem;text-align:right;font-variant-numeric:tabular-nums}
-.dim-move{font-size:.95rem;margin:0}
-.dim-move strong{color:var(--co-ink)}
-@media (max-width:760px){.dim{grid-template-columns:1fr}}
-
-/* ---------- moves ---------- */
-.move-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
-@media (max-width:820px){.move-grid{grid-template-columns:1fr}}
-.points{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.points li{padding-left:18px;position:relative}
-.points li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--co)}
-.scenario{border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
-.slide:nth-of-type(odd) .scenario{background:var(--surface)}
-.scenario header{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--muted)}
-.scenario .msgs{padding:14px;display:grid;gap:10px}
-.msg{max-width:88%;padding:10px 12px;border-radius:10px;font-size:.95rem;line-height:1.45}
-.msg small{display:block;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
-.msg.them{background:var(--co-soft);justify-self:start;border-top-left-radius:2px}
-.msg.us{background:var(--il-soft);justify-self:end;border-top-right-radius:2px}
-.msg.bad{opacity:.75;text-decoration:line-through;text-decoration-color:var(--no);text-decoration-thickness:1.5px}
-.scenario footer{padding:10px 14px;border-top:1px solid var(--line);font-size:.9rem}
-.decoder{width:100%;border-collapse:collapse;font-size:.95rem}
-.decoder th,.decoder td{text-align:left;padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
-.decoder th{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:400}
-.decoder td:first-child{font-style:italic;color:var(--co-ink);white-space:nowrap}
-.tbl{overflow-x:auto}
-
-/* ---------- contrast ---------- */
-.moment{display:grid;gap:14px;padding:22px 0;border-top:1px solid var(--line)}
-.moment:last-child{border-bottom:1px solid var(--line)}
-.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
-.room{border-radius:8px;padding:14px 16px;min-width:0}
-.room.il{background:var(--il-soft)}
-.room.co{background:var(--co-soft)}
-.room .mono{display:block;margin-bottom:6px}
-.room.il .mono{color:var(--il)}
-.room.co .mono{color:var(--co-ink)}
-.room q{display:block;font-family:var(--f-display);font-stretch:88%;font-weight:600;font-size:1.1rem;line-height:1.3;margin-bottom:6px}
-.room p{margin:0;font-size:.93rem}
-.mv{margin:0;font-size:.98rem}
-.mv b{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--co-ink);margin-right:6px}
-
-/* ---------- to-fill blocks ---------- */
-.todo{border:1.5px dashed var(--todo);background:var(--todo-soft);border-radius:8px;padding:16px 18px}
-.todo .mono{color:var(--todo);display:block;margin-bottom:6px}
-.todo ul{margin:.4em 0 0;padding-left:1.1em}
-.todo li{margin:.3em 0}
-
-/* ---------- do / don't ---------- */
-.dd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
-.dd > div{min-width:0}
-.dd h3{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:2px solid currentColor;margin-bottom:6px}
-.dd .do h3{color:var(--ok)}
-.dd .dont h3{color:var(--no)}
+/* culture */
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-weight:600;font-size:.92rem;margin-bottom:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:-1px}
+.dim{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.dim:last-of-type{border-bottom:1px solid var(--line)}
+.dim > span{font-weight:700;font-size:.95rem}
+.bars{display:grid;gap:4px}
+.b{display:grid;grid-template-columns:1fr 2.2em;gap:8px;align-items:center}
+.track{height:10px;background:var(--line);border-radius:2px;overflow:hidden}
+.fill{height:100%;width:calc(var(--v) * 1%)}
+.b.il .fill{background:var(--il)} .b.co .fill{background:var(--co)}
+.b b{font-family:var(--f-mono);font-size:.8rem;text-align:right}
+.facts{font-size:.9rem;color:var(--muted);margin-top:12px}
+.moves{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:620px){.moves{grid-template-columns:1fr}}
+.move{border-top:4px solid var(--co)}
+.move .mono{color:var(--co-ink);font-size:.68rem}
+.move h3{margin:4px 0 4px}
+.move p{font-size:.95rem;margin:0}
+.move q{display:block;margin-top:8px;font-style:italic;color:var(--co-ink);font-size:.92rem}
+.todo{border:1.5px dashed var(--todo);background:var(--todo-soft);border-radius:8px;padding:14px 16px}
+.todo .mono{color:var(--todo);display:block;margin-bottom:4px}
+.todo p{margin:0;font-size:.95rem}
+.dd{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:620px){.dd{grid-template-columns:1fr}}
+.dd h3{padding-bottom:6px;border-bottom:2px solid currentColor;margin-bottom:4px}
+.dd .do h3{color:var(--ok)} .dd .dont h3{color:var(--no)}
 .dd ul{list-style:none;margin:0;padding:0}
-.dd li{padding:10px 0 10px 26px;border-bottom:1px solid var(--line);position:relative}
-.dd .do li::before,.dd .dont li::before{position:absolute;left:2px;top:9px;font-family:var(--f-mono);font-weight:600}
-.dd .do li::before{content:"+";color:var(--ok)}
-.dd .dont li::before{content:"\2212";color:var(--no)}
+.dd li{padding:7px 0 7px 22px;border-bottom:1px solid var(--line);position:relative;font-size:.95rem}
+.dd li::before{position:absolute;left:2px;top:6px;font-family:var(--f-mono);font-weight:600}
+.dd .do li::before{content:"+";color:var(--ok)} .dd .dont li::before{content:"\2212";color:var(--no)}
 
-/* ---------- pitch timeline ---------- */
-.runsheet{list-style:none;margin:0;padding:0;display:grid;gap:0}
-.runsheet li{display:grid;grid-template-columns:5.5em minmax(0,1fr) minmax(0,1.4fr);gap:6px 20px;padding:16px 0;border-top:1px solid var(--line)}
-.runsheet li:last-child{border-bottom:1px solid var(--line)}
-.runsheet .t{font-family:var(--f-mono);font-size:.9rem;color:var(--co-ink);font-variant-numeric:tabular-nums;padding-top:2px}
-.runsheet h3{font-size:1.05rem}
-.runsheet p{margin:0}
-.runsheet q{font-style:italic}
-@media (max-width:700px){.runsheet li{grid-template-columns:4.5em minmax(0,1fr)}.runsheet li p{grid-column:2}}
-
-/* ---------- sources ---------- */
-.sources{columns:2 340px;column-gap:32px;padding:0;margin:0;list-style:none;counter-reset:s}
-.sources li{break-inside:avoid;padding:8px 0 8px 2.4em;position:relative;font-size:.92rem;border-top:1px solid var(--line);overflow-wrap:anywhere}
-.sources li::before{counter-increment:s;content:"[" counter(s) "]";position:absolute;left:0;font-family:var(--f-mono);font-size:.78rem;color:var(--muted);top:10px}
-.sources li:target{background:var(--co-soft)}
-.ai{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:var(--bg)}
-footer.end{padding-block:28px 40px;color:var(--muted);font-size:.88rem}
-
-/* ---------- assignment pillars (hero) ---------- */
-.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:26px}
-.pillar{display:block;min-width:0;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--il);border-radius:8px;padding:12px 14px}
-.pillar:nth-child(2){border-top-color:var(--ok)}
-.pillar:nth-child(3){border-top-color:var(--co)}
-.pillar:hover{border-color:var(--ink)}
-.pillar b{font-family:var(--f-display);font-stretch:88%;font-size:1.05rem;display:block}
-.pillar span{font-size:.9rem;color:var(--muted)}
-
-/* ---------- clip ---------- */
-.brief{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:16px 18px;font-family:var(--f-mono);font-size:.84rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
-.brief-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
-.brief-head .mono{color:var(--muted)}
-.loop{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:l}
-.loop li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}
-.loop li:last-child{border-bottom:1px solid var(--line)}
-.loop li::before{counter-increment:l;content:counter(l);width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;font-family:var(--f-mono);font-size:.78rem;font-weight:600;background:var(--co-soft);color:var(--co-ink);border:1px solid var(--co)}
-.loop li p{margin:0}
-.loop li .todo-inline{color:var(--todo);font-size:.9rem}
+/* close */
+.plan{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.plan{grid-template-columns:1fr}}
+.plan li{border-top:4px solid var(--ink);padding-top:10px}
+.plan .mono{color:var(--muted)}
+.plan b{display:block;font-family:var(--f-display);font-stretch:88%;font-size:1.15rem;margin:2px 0 4px}
+.plan p{margin:0;font-size:.95rem}
+.ask{font-family:var(--f-display);font-stretch:80%;font-weight:800;font-size:clamp(1.5rem,2.8vw,2.1rem);line-height:1.15;max-width:30ch;margin:0}
+.ask em{font-style:normal;color:var(--co-ink)}
+.ai{border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:.92rem}
+.ai .mono{color:var(--muted);display:block;margin-bottom:4px}
+.ai p{margin:0}
 </style>
 
-<div class="bar" role="navigation" aria-label="Briefing controls">
+<div class="bar" role="navigation" aria-label="Slide controls">
   <div class="wrap">
-    <div class="bar-title">SST · Israel → Colombia <span>· Assignment #1, Part 2</span></div>
+    <div class="bar-title">SST · Israel → Colombia <span>· 3–5 min pitch</span></div>
+    <nav class="dots" id="dots" aria-label="Slides"></nav>
     <div class="ctrl">
-      <details class="toc" id="toc">
-        <summary class="btn" aria-label="Contents"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 3h12M1 7h12M1 11h12" stroke="currentColor" stroke-width="1.6" fill="none"/></svg><span class="lbl">Contents</span></summary>
-        <ol id="toc-list"></ol>
-      </details>
-      <button class="btn" id="prev" type="button" aria-label="Previous section">←</button>
-      <span class="counter" id="counter" aria-live="polite">1 / 17</span>
-      <button class="btn" id="next" type="button" aria-label="Next section">→</button>
-      <button class="btn" id="listen" type="button" aria-pressed="false" hidden><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg><span class="lbl">Listen</span></button>
+      <button class="btn" id="prev" type="button" aria-label="Previous slide">←</button>
+      <span class="counter" id="counter" aria-live="polite">1 / 6</span>
+      <button class="btn" id="next" type="button" aria-label="Next slide">→</button>
+      <a class="btn" href="notes.html">Notes</a>
     </div>
   </div>
 </div>
 
 <main>
 
-<!-- 1 · HERO -->
-<section class="hero slide" id="briefing" data-title="Briefing">
+<!-- 1 · TITLE -->
+<section class="slide hero" id="title" data-title="Title">
   <div class="wrap">
-    <p class="kicker mono">Field briefing · From Herzliya to Bogotá</p>
+    <div class="head"><p class="kicker mono">Business Without Borders · Assignment #1, Part 2</p><span class="time">0:00–0:20</span></div>
     <h1>Step down the <em>voltage.</em></h1>
-    <p class="lede">SolarEdge's solid-state transformer turns raw grid power into the 800-volt DC that AI racks need. To sell it in Colombia, an Israeli team has to do the same with its own style: take direct, fast, high-pressure talk and convert it into something a Colombian partner can use.</p>
+    <p class="lede">SolarEdge's solid-state transformer turns grid power into the 800-volt DC that AI racks need. To sell it in Colombia, an Israeli team has to convert its own style too: direct and fast becomes patient and personal.</p>
     <ul class="meta">
       <li><span class="mono">Company</span><b>SolarEdge Technologies</b></li>
       <li><span class="mono">Product</span><b>SST for AI data centers</b></li>
-      <li><span class="mono">From</span><b>Israel</b></li>
-      <li><span class="mono">Target market</span><b>Colombia (Bogotá region)</b></li>
+      <li><span class="mono">Route</span><b>Israel → Colombia (Bogotá)</b></li>
     </ul>
-    <div class="motto">Ask <i>·</i> Check <i>·</i> Adapt</div>
     <nav class="pillars" aria-label="Assignment parts">
-      <a class="pillar" href="#team"><b>Company</b><span>Team names, photos, simulated roles</span></a>
-      <a class="pillar" href="#why-solaredge"><b>Product</b><span>Why SolarEdge, and the SST for data centers</span></a>
-      <a class="pillar" href="#culture-map"><b>Culture tips</b><span>Business behavior in Colombia, grounded in CIA, GLOBE and class</span></a>
+      <a class="pillar" href="#company" style="--c:var(--il)"><b>Company</b><span>Team names, photos, simulated roles</span></a>
+      <a class="pillar" href="#product" style="--c:var(--ok)"><b>Product</b><span>Why this Israeli company + the SST</span></a>
+      <a class="pillar" href="#culture" style="--c:var(--co-ink)"><b>Culture tips</b><span>Business behavior in Colombia</span></a>
     </nav>
-
-    <figure class="sld" aria-label="Diagram: the SST converts medium-voltage AC to 800 volt DC; the team converts Israeli directness into Colombian trust.">
-      <svg viewBox="0 0 960 236" role="img">
-        <text x="24" y="30" class="t-strong">GRID · MV AC 13.8–34.5 kV</text>
-        <path class="ac" d="M24 72 Q41.5 44 59 72 T94 72 T129 72 T164 72 T199 72 T234 72 T269 72 T304 72"/>
-        <rect class="box" x="322" y="40" width="156" height="64" rx="4"/>
-        <text x="400" y="70" text-anchor="middle" class="t-big">SST</text>
-        <text x="400" y="91" text-anchor="middle">target &gt;99% eff.</text>
-        <text x="498" y="30" class="t-strong">800 VDC BUS</text>
-        <line class="dc" x1="478" y1="66" x2="770" y2="66"/>
-        <line class="dc-dash flow" x1="478" y1="79" x2="770" y2="79"/>
-        <g>
-          <rect class="rack" x="786" y="36" width="46" height="74" rx="2"/><line class="slot" x1="794" y1="52" x2="824" y2="52"/><line class="slot" x1="794" y1="66" x2="824" y2="66"/><line class="slot" x1="794" y1="80" x2="824" y2="80"/><line class="slot" x1="794" y1="94" x2="824" y2="94"/>
-          <rect class="rack" x="840" y="36" width="46" height="74" rx="2"/><line class="slot" x1="848" y1="52" x2="878" y2="52"/><line class="slot" x1="848" y1="66" x2="878" y2="66"/><line class="slot" x1="848" y1="80" x2="878" y2="80"/><line class="slot" x1="848" y1="94" x2="878" y2="94"/>
-          <rect class="rack" x="894" y="36" width="46" height="74" rx="2"/><line class="slot" x1="902" y1="52" x2="932" y2="52"/><line class="slot" x1="902" y1="66" x2="932" y2="66"/><line class="slot" x1="902" y1="80" x2="932" y2="80"/><line class="slot" x1="902" y1="94" x2="932" y2="94"/>
-        </g>
-        <text x="863" y="30" text-anchor="middle" class="t-strong">AI RACKS</text>
-
-        <line class="sep" x1="24" y1="128" x2="940" y2="128"/>
-
-        <text x="24" y="158" class="t-strong">TEL AVIV · DUGRI, FAST, DIRECT</text>
-        <path class="ac" d="M24 196 L44 176 L64 216 L84 172 L104 220 L124 176 L144 214 L164 170 L184 218 L204 178 L224 212 L244 172 L264 220 L284 178 L304 196"/>
-        <rect class="box" x="322" y="164" width="156" height="64" rx="4"/>
-        <text x="400" y="194" text-anchor="middle" class="t-big">YOU</text>
-        <text x="400" y="215" text-anchor="middle">the converter</text>
-        <text x="498" y="158" class="t-strong">BOGOTÁ · CONFIANZA, TIME, PEOPLE</text>
-        <path class="dc" d="M478 196 Q528 186 578 196 T678 196 T778 196 T878 196 T940 196"/>
-      </svg>
-    </figure>
   </div>
 </section>
 
-<!-- 2 · TEAM -->
-<section class="slide" id="team" data-title="Team &amp; roles">
-  <div class="wrap stack">
-    <div>
-      <p class="kicker mono">1 · Selected company &amp; roles</p>
-      <h2>The team, playing SolarEdge's Colombia launch crew.</h2>
-      <p class="deck">Roles are simulated for the assignment. Each one maps to a person a Colombian buyer will expect to meet.</p>
-    </div>
-    <div class="grid g3">
-      <div class="person tile"><div class="avatar" aria-hidden="true">EY</div><div><h3>Esti Yudke</h3><p class="role">Product Manager, SST</p><p>Owns the product story and the pilot spec. Turns the client's site data into a sizing and efficiency case.</p></div></div>
-      <div class="person tile"><div class="avatar" aria-hidden="true">AH</div><div><h3>Amit Harlev</h3><p class="role">General Manager, Latin America</p><p>Owns the relationship with the operator's CEO. Flies in for every decision meeting, because rank has to match rank.</p></div></div>
-      <div class="person tile"><div class="avatar" aria-hidden="true">AK</div><div><h3>Alexandre Knof</h3><p class="role">VP Sales, Data Center Power</p><p>Runs the account plan, pricing and payment terms. Keeps the WhatsApp thread warm between visits.</p></div></div>
-      <div class="person tile"><div class="avatar" aria-hidden="true">AL</div><div><h3>Anna Lerner</h3><p class="role">Head of Power Engineering</p><p>Leads the technical workshop and the RETIE compliance path. Speaks to the client's electrical engineers as a peer.</p></div></div>
-      <div class="person tile"><div class="avatar" aria-hidden="true">IF</div><div><h3>Ilan Fisher</h3><p class="role">Partnerships &amp; Culture Lead</p><p>Finds the local integrator, books interpreters, and runs our thank-you ceremony after every meeting.</p></div></div>
-    </div>
-    <p class="todo"><span class="mono">To fill</span>Role assignments are a first draft; swap them as the team decides. Send square headshots to replace the initials.</p>
-  </div>
-</section>
-
-<!-- 3 · WHY SOLAREDGE -->
-<section class="slide" id="why-solaredge" data-title="Why SolarEdge">
-  <div class="wrap stack">
-    <div>
-      <p class="kicker mono">1 · Rationale for the Israeli company</p>
-      <h2>An Israeli DC-power company with a new product for the hottest market in tech.</h2>
-      <p class="deck">SolarEdge was founded in 2006 in Israel and built its business on DC power electronics for solar: power optimizers, inverters, batteries. It is now moving that DC know-how into AI data centers.</p>
-    </div>
-    <div class="move-grid">
-      <div class="body">
-        <p>We chose SolarEdge because the story is easy to tell and hard to copy. AI racks are moving to 800-volt DC power, and NVIDIA has published a framework for it with SolarEdge as a co-author.<sup><a href="#src-2">[2]</a></sup> DC is the company's home turf: arc detection, DC disconnection and insulation monitoring have run in its solar products for over a decade.<sup><a href="#src-2">[2]</a></sup></p>
-        <p>The company has said it is targeting about $2.4 billion in revenue by 2029.<sup><a href="#src-18">[18]</a></sup> It already sells in Latin America through its solar business, so the brand and service network are not starting from zero.</p>
+<!-- 2 · COMPANY -->
+<section class="slide" id="company" data-title="Company" data-p="company">
+  <div class="wrap">
+    <div class="head"><div><p class="kicker mono">Company · Team &amp; why SolarEdge</p><h2>Five of us, playing SolarEdge's Colombia launch team.</h2></div><span class="time">0:20–1:00</span></div>
+    <div class="split">
+      <div class="grid team">
+        <div class="person card"><div class="avatar" aria-hidden="true">EY</div><div><b>Esti Yudke</b><span>Product Manager, SST</span></div></div>
+        <div class="person card"><div class="avatar" aria-hidden="true">AH</div><div><b>Amit Harlev</b><span>GM, Latin America</span></div></div>
+        <div class="person card"><div class="avatar" aria-hidden="true">AK</div><div><b>Alexandre Knof</b><span>VP Sales, Data Centers</span></div></div>
+        <div class="person card"><div class="avatar" aria-hidden="true">AL</div><div><b>Anna Lerner</b><span>Head of Power Engineering</span></div></div>
+        <div class="person card"><div class="avatar" aria-hidden="true">IF</div><div><b>Ilan Fisher</b><span>Partnerships &amp; Culture</span></div></div>
       </div>
       <div>
-        <p class="mono" style="color:var(--muted);margin:0 0 4px">Checked against the Class #2 selection criteria</p>
-        <div class="crit"><span class="pill yes">Yes</span><div><b>Exciting solution</b><span class="d">Power for AI factories, built with NVIDIA and Infineon.</span></div></div>
-        <div class="crit"><span class="pill yes">Yes</span><div><b>Access to management</b><span class="d">[Add how your team reaches SolarEdge management.]</span></div></div>
-        <div class="crit"><span class="pill yes">Yes</span><div><b>Revenue &amp; clients</b><span class="d">Nasdaq-listed (SEDG), global solar customer base.</span></div></div>
-        <div class="crit"><span class="pill yes">Yes</span><div><b>Website, marketing, technical material</b><span class="d">Press releases, white paper with NVIDIA, OCP showcase.</span></div></div>
-        <div class="crit"><span class="pill yes">Yes</span><div><b>Self-explanatory</b><span class="d">"One box from the grid to the rack."</span></div></div>
-        <div class="crit"><span class="pill part">Partly</span><div><b>Sale cycle under one year</b><span class="d">A paid pilot can close within a year. A full data-hall order will take longer, so the pitch asks for the pilot.</span></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 4 · PRODUCT -->
-<section class="slide" id="product" data-title="The product: SST">
-  <div class="wrap stack">
-    <div>
-      <p class="kicker mono">1 · The proposed good</p>
-      <h2>One box from the grid to the 800-volt rack.</h2>
-      <p class="deck">A solid-state transformer takes medium-voltage AC from the utility, steps it down and converts it to DC in the same unit. It replaces a chain of separate conversions with one.</p>
-    </div>
-    <div class="grid g4">
-      <div class="spec"><span class="mono">Input</span><span class="v">13.8–34.5 kV AC</span></div>
-      <div class="spec dcs"><span class="mono">Output</span><span class="v">800–1500 VDC</span></div>
-      <div class="spec dcs"><span class="mono">Efficiency target</span><span class="v">&gt;99%</span></div>
-      <div class="spec"><span class="mono">Semiconductors</span><span class="v">SiC, Infineon</span></div>
-    </div>
-    <p class="note" style="margin-top:-16px">Figures are SolarEdge's stated design targets.<sup><a href="#src-1">[1]</a><a href="#src-4">[4]</a></sup></p>
-    <div class="move-grid">
-      <div>
-        <h3 style="margin-bottom:12px">Today's chain vs. the SST</h3>
-        <ol class="chain">
-          <li><span class="mono">Today</span><span>Utility transformer → switchgear → UPS (AC→DC→AC) → PDU → server power supply (AC→DC). Each step loses a little energy and takes floor space.</span></li>
-          <li><span class="mono">SST</span><span>Medium-voltage AC → SST → 800 VDC bus → rack. Fewer stages, less heat to cool, and a DC bus that solar and batteries can connect to directly.</span></li>
-        </ol>
-        <h3 style="margin:26px 0 12px">The platform around it</h3>
-        <ul class="points">
-          <li>Solid-state circuit breaker with Infineon that cuts DC faults in microseconds.<sup><a href="#src-5">[5]</a></sup></li>
-          <li>800 VDC protection and grounding white paper with NVIDIA (Sept 2026).<sup><a href="#src-2">[2]</a></sup></li>
-          <li>SST cell shown at the NVIDIA ecosystem showcase, OCP Global Summit, Oct 2026.<sup><a href="#src-3">[3]</a></sup></li>
-          <li>Intelligent power distribution, DC-UPS and a Data Center OS complete the stack.<sup><a href="#src-2">[2]</a></sup></li>
-        </ul>
-      </div>
-      <div class="callout">
-        <p class="mono" style="margin:0 0 8px;color:var(--co-ink)">Be straight about maturity</p>
-        <p style="margin:0 0 .8em">In September 2026 SolarEdge said the medium-voltage to 800 VDC stage was <b>operating under load</b>.<sup><a href="#src-2">[2]</a></sup> It has not yet been proven in a live data center, and NVIDIA's 800 VDC ecosystem is open to other vendors.<sup><a href="#src-6">[6]</a></sup></p>
-        <p style="margin:0">In Colombia, where buyers want certainty, we say this up front and ask for a <b>pilot</b>, not a fleet order. Honesty early builds the <i>confianza</i> the deal depends on.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 5 · WHY COLOMBIA -->
-<section class="slide" id="why-colombia" data-title="Why Colombia, why now">
-  <div class="wrap stack">
-    <div>
-      <p class="kicker mono">Target market</p>
-      <h2>Bogotá has the land, the fiber and the demand. It is short on megawatts.</h2>
-      <p class="deck">When grid power is the bottleneck, every percent lost in conversion is compute an operator cannot sell. That is the SST's opening.</p>
-    </div>
-    <div class="grid g4">
-      <div class="num tile"><span class="mono">Operating today</span><span class="v">114<small>MW</small></span><p class="note">across 34 facilities<sup><a href="#src-7">[7]</a></sup></p></div>
-      <div class="num tile"><span class="mono">Project pipeline</span><span class="v">$3.43<small>B</small></span><p class="note">could add 400+ MW<sup><a href="#src-7">[7]</a></sup></p></div>
-      <div class="num tile"><span class="mono">Market by 2031</span><span class="v">$1.44<small>B</small></span><p class="note">from ~$450M in 2025<sup><a href="#src-8">[8]</a></sup></p></div>
-      <div class="num tile warn"><span class="mono">Firm energy balance</span><span class="v">−2.3<small>%</small></span><p class="note">2026, per Acolgen/XM<sup><a href="#src-12">[12]</a></sup></p></div>
-    </div>
-    <div class="move-grid">
-      <div class="body">
-        <h3 style="margin-bottom:10px">The market</h3>
-        <p>Almost all of Colombia's data-center capacity sits around Bogotá.<sup><a href="#src-9">[9]</a></sup> Large campuses are coming, including Odata's site in Tenjo and new Scala buildings.<sup><a href="#src-7">[7]</a><a href="#src-9">[9]</a></sup> The grid is mostly hydropower with growing solar.<sup><a href="#src-7">[7]</a></sup></p>
-        <p>The constraint is transmission. New lines into the Sabana de Bogotá are late, and industrial and data-center projects have been slowed for lack of power.<sup><a href="#src-10">[10]</a><a href="#src-11">[11]</a></sup></p>
-        <h3 style="margin:20px 0 10px">Country basics (CIA World Factbook, 2025 archive)</h3>
-        <p>About 49.6 million people (2024 est.). Spanish is spoken by 98.9%, alongside 65 Indigenous languages.<sup><a href="#src-13">[13]</a></sup> Bogotá runs on UTC−5 all year.</p>
-      </div>
-      <div>
-        <h3 style="margin-bottom:10px">Israel and Colombia: the door reopened</h3>
-        <ol class="timeline">
-          <li><span class="mono">May 2024</span><span>President Petro cuts diplomatic ties with Israel.<sup><a href="#src-15">[15]</a></sup></span></li>
-          <li><span class="mono">Aug 2026</span><span>President Abelardo de la Espriella takes office.<sup><a href="#src-14">[14]</a></sup></span></li>
-          <li><span class="mono">1 Sep 2026</span><span>Reciprocal visa requirements end.<sup><a href="#src-14">[14]</a></sup></span></li>
-          <li><span class="mono">13 Oct 2026</span><span>Israel–Colombia free trade agreement reinstated.<sup><a href="#src-14">[14]</a></sup></span></li>
-          <li><span class="mono">14 Oct 2026</span><span>Colombia opens its embassy in Jerusalem.<sup><a href="#src-14">[14]</a></sup></span></li>
-        </ol>
-        <p class="note" style="margin-top:12px">Official doors are open again, but public opinion is still split. Let your host bring up politics, or not.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 6 · CULTURE MAP -->
-<section class="slide" id="culture-map" data-title="Culture map">
-  <div class="wrap stack">
-    <div>
-      <p class="kicker mono">2 · Literature review · CIA, GLOBE &amp; Hofstede</p>
-      <h2>Same appetite for certainty. Opposite instincts about hierarchy and the group.</h2>
-      <p class="deck">Scores describe national tendencies, not the person across the table. Use them to form a first guess, then check it in the room.</p>
-    </div>
-    <div>
-      <div class="legend"><span><i style="background:var(--il)"></i>Israel</span><span><i style="background:var(--co)"></i>Colombia</span><span class="note">Hofstede scores, 0–100<sup><a href="#src-16">[16]</a></sup></span></div>
-      <div class="dims">
-        <div class="dim">
-          <div><span class="dim-name">Power distance</span><span class="dim-why">How much a society accepts hierarchy</span></div>
-          <div class="bars"><div class="b il"><div class="track"><div class="fill" style="--v:13"></div></div><b>13</b></div><div class="b co"><div class="track"><div class="fill" style="--v:67"></div></div><b>67</b></div></div>
-          <p class="dim-move"><strong>Pitch:</strong> find the decision-maker, use titles, and send someone senior. In Tel Aviv an intern can argue with the CEO; in Bogotá that reads as disrespect.</p>
-        </div>
-        <div class="dim">
-          <div><span class="dim-name">Individualism</span><span class="dim-why">"I" versus "we": loyalty to self or group</span></div>
-          <div class="bars"><div class="b il"><div class="track"><div class="fill" style="--v:54"></div></div><b>54</b></div><div class="b co"><div class="track"><div class="fill" style="--v:13"></div></div><b>13</b></div></div>
-          <p class="dim-move"><strong>Pitch:</strong> they buy from people they trust. Invest in the relationship before the spec sheet, and keep the same faces on the account.</p>
-        </div>
-        <div class="dim">
-          <div><span class="dim-name">Achievement / competition</span><span class="dim-why">Drive to win and stand out</span></div>
-          <div class="bars"><div class="b il"><div class="track"><div class="fill" style="--v:47"></div></div><b>47</b></div><div class="b co"><div class="track"><div class="fill" style="--v:64"></div></div><b>64</b></div></div>
-          <p class="dim-move"><strong>Pitch:</strong> frame the SST as a way for the operator to lead the region on AI-ready power. Status and success matter.</p>
-        </div>
-        <div class="dim">
-          <div><span class="dim-name">Uncertainty avoidance</span><span class="dim-why">Comfort with ambiguity and risk</span></div>
-          <div class="bars"><div class="b il"><div class="track"><div class="fill" style="--v:81"></div></div><b>81</b></div><div class="b co"><div class="track"><div class="fill" style="--v:80"></div></div><b>80</b></div></div>
-          <p class="dim-move"><strong>Pitch:</strong> common ground, handled differently. Israelis reduce risk by improvising; Colombians by rules, paperwork and references. Bring certification, guarantees and a local service partner.</p>
-        </div>
-        <div class="dim">
-          <div><span class="dim-name">Long-term orientation</span><span class="dim-why">Pragmatic planning vs. tradition</span></div>
-          <div class="bars"><div class="b il"><div class="track"><div class="fill" style="--v:38"></div></div><b>38</b></div><div class="b co"><div class="track"><div class="fill" style="--v:13"></div></div><b>13</b></div></div>
-          <p class="dim-move"><strong>Pitch:</strong> lead with near-term wins: megawatts saved this year, a pilot that runs this budget cycle.</p>
-        </div>
-      </div>
-    </div>
-    <div class="grid g2">
-      <div class="tile"><span class="mono">GLOBE clusters</span><p>GLOBE groups Colombia in the <b>Latin America</b> cluster, which tends toward strong in-group loyalty, high power distance in practice, and a preference for clear rules.<sup><a href="#src-17">[17]</a></sup> Israel sits, perhaps surprisingly, in the <b>Latin Europe</b> cluster with Spain, Italy and France.<sup><a href="#src-17">[17]</a></sup></p></div>
-      <div class="tile"><span class="mono">What that means for us</span><p>Our biggest gaps are hierarchy and "we" versus "I". Our biggest shared ground is the need for certainty. The four moves below are built on those three facts.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 7 · MOVE 1 -->
-<section class="slide" id="move-1" data-title="Move 1 · Coffee before contract">
-  <div class="wrap stack">
-    <div>
-      <p class="kicker mono">Move 1 · Build confianza</p>
-      <h2>Coffee before contract.</h2>
-      <p class="deck">In a "we" culture the first meeting decides whether you are someone to work with. The product comes second.</p>
-    </div>
-    <div class="move-grid">
-      <ul class="points">
-        <li><b>Arrive through people.</b> Get a warm introduction through the bilateral chamber of commerce, ProColombia, Israel's economic mission, or a local electrical integrator. Cold emails rarely work.</li>
-        <li><b>Take the coffee, the lunch and the small talk.</b> Lunch can run long and is part of the meeting.<sup><a href="#src-19">[19]</a><a href="#src-20">[20]</a></sup></li>
-        <li><b>Plan two meetings a day, not five.</b> Bogotá traffic sets the agenda. Be on time even if your host is not.<sup><a href="#src-21">[21]</a></sup></li>
-        <li><b>Stay close between visits.</b> Business moves to WhatsApp. Keep the same people on the account; a new face resets trust.<sup><a href="#src-21">[21]</a></sup></li>
-      </ul>
-      <div class="scenario">
-        <header><span class="mono">Illustrative scenario · WhatsApp</span><span class="mono">after meeting 1</span></header>
-        <div class="msgs">
-          <div class="msg them"><small>Operations director, Bogotá</small>Ingeniera, qué gusto conocerla. Saludos al equipo en Israel. Seguimos hablando.</div>
-          <div class="msg us bad"><small>Israeli reflex</small>Great! Attached: 40-page datasheet and price list. Can we close by end of quarter?</div>
-          <div class="msg us"><small>Converted</small>El gusto fue mío. Thank you for the visit to Tenjo. Could we invite your team for a technical breakfast next month? Our head of engineering will join.</div>
-        </div>
-        <footer>The goal of message one is meeting two.</footer>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 8 · MOVE 2 -->
-<section class="slide" id="move-2" data-title="Move 2 · Hear the soft no">
-  <div class="wrap stack">
-    <div>
-      <p class="kicker mono">Move 2 · Translate dugri</p>
-      <h2>Hear the soft no.</h2>
-      <p class="deck">Israeli directness (<i>dugri</i>, <i>tachles</i>) reads as rude in Bogotá. Colombians tend to protect the relationship by avoiding an open "no".<sup><a href="#src-19">[19]</a><a href="#src-20">[20]</a></sup></p>
-    </div>
-    <div class="move-grid">
-      <div class="tbl">
-        <table class="decoder">
-          <thead><tr><th>What you hear</th><th>What it may mean</th><th>Check it by</th></tr></thead>
-          <tbody>
-            <tr><td>"Lo vamos a revisar."</td><td>Not now, or not convinced.</td><td>Asking what would need to be true for a pilot.</td></tr>
-            <tr><td>"Déjeme consultarlo."</td><td>Someone else decides.</td><td>Offering to present to that person.</td></tr>
-            <tr><td>"¡Qué bien! Con mucho gusto."</td><td>Warmth, not a commitment.</td><td>Confirming interest in writing the same week.</td></tr>
-            <tr><td>"Claro que sí" with no date</td><td>Polite agreement.</td><td>Proposing a concrete next step and date.</td></tr>
-          </tbody>
-        </table>
-        <p class="note" style="margin-top:10px">Phrases are common patterns, not a dictionary. Read them in context.</p>
-      </div>
-      <ul class="points">
-        <li><b>Never correct anyone in front of their team.</b> Raise disagreements in private, with the senior person, as a shared problem.<sup><a href="#src-20">[20]</a></sup></li>
-        <li><b>Ask open questions</b> and give options, so "no" can be said as a preference.</li>
-        <li><b>Don't read energy as conflict.</b> An animated meeting can still be going well.<sup><a href="#src-19">[19]</a></sup></li>
-        <li><b>Don't read a smile as a yes.</b> A yes has a date, a name and a next step.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- 9 · MOVE 3 -->
-<section class="slide" id="move-3" data-title="Move 3 · Match rank with rank">
-  <div class="wrap stack">
-    <div>
-      <p class="kicker mono">Move 3 · Respect the ladder</p>
-      <h2>Match rank with rank.</h2>
-      <p class="deck">With power distance at 67 against Israel's 13, decisions sit at the top and titles carry weight.<sup><a href="#src-16">[16]</a><a href="#src-20">[20]</a></sup></p>
-    </div>
-    <div class="move-grid">
-      <ul class="points">
-        <li><b>Use titles and surnames.</b> <i>Doctor/Doctora</i> and <i>Ingeniero/Ingeniera</i> are used widely for professionals. Use <i>usted</i> until you are invited to switch.</li>
-        <li><b>Send a senior person.</b> Our GM attends decision meetings. Sending a sales rep alone signals the deal is not important to us.<sup><a href="#src-21">[21]</a></sup></li>
-        <li><b>Expect the boss late in the meeting.</b> The decision-maker may join only for the last minutes. Save a two-minute summary for that moment.<sup><a href="#src-21">[21]</a></sup></li>
-        <li><b>Bogotá is formal.</b> Dress and tone are more formal there than on the Caribbean coast.<sup><a href="#src-20">[20]</a></sup></li>
-      </ul>
-      <div class="scenario">
-        <header><span class="mono">Illustrative scenario · Email</span><span class="mono">first contact</span></header>
-        <div class="msgs">
-          <div class="msg us bad"><small>Israeli reflex</small>Subject: Quick call?<br>Hi Carlos, we have a great product for you. 15 min tomorrow?</div>
-          <div class="msg us"><small>Converted</small>Subject: SolarEdge · Visita a Bogotá, semana del 18 de enero<br>Estimado Ingeniero Rodríguez: Por recomendación de la Cámara… Our General Manager for Latin America will be in Bogotá and would be honored to meet you and your team.</div>
-        </div>
-        <footer>Formal, introduced by a third party, senior name attached.</footer>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 10 · MOVE 4 -->
-<section class="slide" id="move-4" data-title="Move 4 · Sell certainty">
-  <div class="wrap stack">
-    <div>
-      <p class="kicker mono">Move 4 · Use the shared ground</p>
-      <h2>Sell certainty, in Spanish.</h2>
-      <p class="deck">Both cultures score about 80 on uncertainty avoidance. A new technology from abroad needs every source of risk taken off the table.</p>
-    </div>
-    <div class="grid g3">
-      <div class="tile"><span class="mono">Compliance</span><p>Show a clear path to <b>RETIE</b>, Colombia's technical regulation for electrical installations, plus the IEC/UL certifications.</p></div>
-      <div class="tile"><span class="mono">Local service</span><p>Name a Colombian integrator, a spare-parts stock in Bogotá, and a response time. After-sales support is part of the offer.<sup><a href="#src-21">[21]</a></sup></p></div>
-      <div class="tile"><span class="mono">Pilot terms</span><p>One hall, a measured efficiency guarantee, and an exit clause. Payment terms can be the lever in the price talk.<sup><a href="#src-21">[21]</a></sup></p></div>
-      <div class="tile"><span class="mono">References</span><p>Lead with NVIDIA's 800 VDC framework and Infineon. Big names lower perceived risk.<sup><a href="#src-2">[2]</a><a href="#src-4">[4]</a></sup></p></div>
-      <div class="tile"><span class="mono">Language</span><p>Fully Spanish slides and datasheets, professionally translated, not machine output. Printed copies to leave behind.<sup><a href="#src-21">[21]</a></sup></p></div>
-      <div class="tile"><span class="mono">Price</span><p>Know local prices and competitors' offers before the meeting. Expect negotiation.<sup><a href="#src-21">[21]</a></sup></p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 11 · CONTRAST -->
-<section class="slide" id="contrast" data-title="Contrast · Two rooms">
-  <div class="wrap stack">
-    <div>
-      <p class="kicker mono">Contrast · Same moment, two rooms</p>
-      <h2>What we would say at home, and what lands in Bogotá.</h2>
-      <p class="deck">Quotes are illustrative scenarios, written to show the pattern.</p>
-    </div>
-    <div>
-      <div class="moment">
-        <h3>The first five minutes</h3>
-        <div class="rooms">
-          <div class="room il"><span class="mono">Israel</span><q>Let's skip the intro. What's your timeline and budget?</q><p>Getting to <i>tachles</i> fast shows respect for everyone's time.</p></div>
-          <div class="room co"><span class="mono">Colombia</span><q>How was the flight? Have you tried ajiaco yet?</q><p>The opening tests whether you are someone worth working with.</p></div>
-        </div>
-        <p class="mv"><b>Move</b>Plan two meetings where you would plan one. The first is for people.</p>
-      </div>
-      <div class="moment">
-        <h3>Disagreeing with the numbers</h3>
-        <div class="rooms">
-          <div class="room il"><span class="mono">Israel</span><q>That's wrong. Your PUE is 1.6, not 1.4.</q><p>Arguing with data is engagement, not attack.</p></div>
-          <div class="room co"><span class="mono">Colombia</span><q>Interesting. Let us review the details with the team next week.</q><p>Disagreement stays indirect so no one loses face.</p></div>
-        </div>
-        <p class="mv"><b>Move</b>Take the correction offline, to the senior person, framed as a shared problem.</p>
-      </div>
-      <div class="moment">
-        <h3>The pace of the deal</h3>
-        <div class="rooms">
-          <div class="room il"><span class="mono">Israel</span><q>Let's sign the pilot this quarter and iterate.</q><p>Speed and improvisation are how risk gets managed.</p></div>
-          <div class="room co"><span class="mono">Colombia</span><q>We need to present it to the board and legal first.</q><p>Layered approvals and a calendar-year budget cycle.</p></div>
-        </div>
-        <p class="mv"><b>Move</b>Build the timeline around their approvals. Give them the documents the board will ask for before they ask.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 12 · FIELD GUIDE -->
-<section class="slide" id="field-guide" data-title="Field guide">
-  <div class="wrap stack">
-    <div>
-      <p class="kicker mono">Field guide · Planning the trip</p>
-      <h2>Monday to Thursday, Bogotá mornings.</h2>
-      <p class="deck">The practical details an Israeli team gets wrong first.</p>
-    </div>
-    <div class="grid g3">
-      <div class="tile"><span class="mono">Work week</span><p>Israel works Sunday–Thursday, Colombia Monday–Friday. Shared days: <b>Mon–Thu</b>.</p></div>
-      <div class="tile"><span class="mono">Time zones</span><p>Bogotá is UTC−5 all year. Israel is 7 hours ahead in winter, 8 in summer. Bogotá 8–10 am is Israel's afternoon.</p></div>
-      <div class="tile"><span class="mono">Holidays</span><p>Colombia moves many holidays to Monday, creating long weekends (<i>puentes</i>). Avoid Semana Santa and mid-December to mid-January. On our side, avoid the Tishrei holidays and Passover.</p></div>
-      <div class="tile"><span class="mono">Small talk</span><p>Good: football, coffee, food, family, the region you visit. Avoid drug-trade stereotypes and Middle East politics unless your host raises them.</p></div>
-      <div class="tile"><span class="mono">Gifts</span><p>Small and good quality, mostly social. If invited home: fruit, a plant or chocolates. Lilies and marigolds carry funeral associations. Gifts are often opened later.<sup><a href="#src-21">[21]</a></sup></p></div>
-      <div class="tile"><span class="mono">In the room</span><p>Polished, visual, fully Spanish slides. Engineering data is welcome; hype is not. Short video only after rapport.<sup><a href="#src-21">[21]</a></sup></p></div>
-    </div>
-    <p class="note">Calibrate live: regions, sectors and generations differ. Ask your host how their team works.</p>
-  </div>
-</section>
-
-<!-- 13 · OUR SOURCES OF INSIGHT -->
-<section class="slide" id="class-tools" data-title="Diplomats, ceremony, lecture">
-  <div class="wrap stack">
-    <div>
-      <p class="kicker mono">2 · Business culture tips from the course</p>
-      <h2>What we learned in class.</h2>
-      <p class="deck">Takeaways from the course tools and lecture, alongside the literature above.</p>
-    </div>
-    <div class="grid g3">
-      <div class="todo"><span class="mono">Tool #1 · Guest diplomats</span>
-        <p style="margin:0">[Add your 3 strongest takeaways from the guest diplomats.]</p>
-        <ul><li>What surprised you about Colombia?</li><li>What did they say about Israelis abroad?</li><li>One tip you'll use in the pitch.</li></ul>
-      </div>
-      <div class="todo"><span class="mono">Tool #2 · Our thank-you ceremony</span>
-        <p style="margin:0">[Describe your thank-you ceremony process and how it fits Colombia.]</p>
-        <ul><li>Who thanks whom, and when (same day on WhatsApp, formal letter after?).</li><li>How it honors the senior person.</li><li>Spanish wording you'll use.</li></ul>
-      </div>
-      <div class="todo"><span class="mono">Prof. Hashi's lecture</span>
-        <p style="margin:0">[Add the key frameworks or ideas from Prof. Hashi's lecture and how they apply here.]</p>
-        <ul><li>Main concept.</li><li>How it changes our approach to Colombia.</li></ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 14 · DO / DON'T -->
-<section class="slide" id="do-dont" data-title="Do / Don't">
-  <div class="wrap stack">
-    <div>
-      <p class="kicker mono">Quick reference · In the meeting</p>
-      <h2>Take the coffee. Hold the price.</h2>
-    </div>
-    <div class="dd">
-      <div class="do">
-        <h3>Do</h3>
-        <ul>
-          <li>Arrive through a warm introduction.</li>
-          <li>Use Ingeniero/Doctora and <i>usted</i> until invited otherwise.</li>
-          <li>Send someone senior to decision meetings.</li>
-          <li>Present in Spanish and leave printed copies.</li>
-          <li>Confirm interest in writing the same week, on WhatsApp.</li>
-          <li>Say early that the SST is pre-commercial, and offer a guaranteed pilot.</li>
-          <li>Name your local service partner and RETIE path.</li>
-        </ul>
-      </div>
-      <div class="dont">
-        <h3>Don't</h3>
-        <ul>
-          <li>Open with the price or a closing deadline.</li>
-          <li>Correct anyone in front of their team.</li>
-          <li>Push for a straight "no".</li>
-          <li>Read warmth or a smile as a yes.</li>
-          <li>Book five meetings in one day.</li>
-          <li>Rotate a new person onto the account.</li>
-          <li>Start a political debate about Israel.</li>
+        <h3 style="margin-bottom:10px">Why SolarEdge</h3>
+        <ul class="why">
+          <li><b>Israeli, founded 2006,</b> Nasdaq-listed, with solar customers worldwide.</li>
+          <li><b>DC power is its home turf:</b> over a decade of DC safety tech in its solar products.<sup><a href="notes.html#src-2">[2]</a></sup></li>
+          <li><b>Riding the AI wave:</b> co-author with NVIDIA of the 800 VDC protection framework.<sup><a href="notes.html#src-2">[2]</a></sup></li>
+          <li><b>Fits the course criteria:</b> revenue, clients, public materials; a pilot can close within a year.</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 15 · PITCH -->
-<section class="slide" id="pitch" data-title="The 4-minute pitch">
-  <div class="wrap stack">
-    <div>
-      <p class="kicker mono">The mentor pitch · 3–5 minutes</p>
-      <h2>Our pitch, minute by minute.</h2>
-      <p class="deck">A run sheet for the class presentation, using this page as the visual.</p>
+<!-- 3 · PRODUCT -->
+<section class="slide" id="product" data-title="Product" data-p="product">
+  <div class="wrap">
+    <div class="head"><div><p class="kicker mono">Product · The SST, and why Colombia now</p><h2>One box from the grid to the 800-volt rack.</h2></div><span class="time">1:00–2:15</span></div>
+    <div class="split">
+      <figure class="video" id="video-box">
+        <video id="film" src="sst-colombia.mp4" controls playsinline preload="metadata" hidden></video>
+        <a class="vfall" id="vfall" href="https://claude.ai/artifact/9Wukq3xWm7SjWDay9aoYGY" target="_blank" rel="noopener">
+          <svg viewBox="0 0 640 360" aria-hidden="true"><path d="M-10 250 Q40 280 80 250 Q160 280 240 250 Q300 278 360 262" fill="none" stroke="#2E8FD6" stroke-width="4"/><rect x="360" y="236" width="70" height="52" rx="5" fill="#0B1442" stroke="#2E8FD6" stroke-width="3"/><path d="M430 256 H520 M430 268 H520" stroke="#FFFFFF" stroke-width="3"/><path d="M430 268 H520" stroke="#FFCC7F" stroke-width="3" stroke-dasharray="8 6"/><g fill="#0B1442" stroke="#78BAE6" stroke-width="2"><rect x="525" y="210" width="28" height="90" rx="3"/><rect x="560" y="210" width="28" height="90" rx="3"/><rect x="595" y="210" width="28" height="90" rx="3"/></g></svg>
+          <span class="play"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style="position:static"><path d="M3 1.5l9 5.5-9 5.5z" fill="#FFFFFF"/></svg>Play the 30-second video</span>
+          <small>Opens the animation in a new tab</small>
+        </a>
+      </figure>
+      <div class="grid" style="gap:14px">
+        <div class="grid specs">
+          <div class="spec"><span class="mono">In</span><span class="v">13.8–34.5 kV AC</span></div>
+          <div class="spec"><span class="mono">Out</span><span class="v">800–1500 VDC</span></div>
+          <div class="spec"><span class="mono">Efficiency target</span><span class="v">&gt;99%</span></div>
+          <div class="spec"><span class="mono">Built with</span><span class="v">Infineon SiC</span></div>
+        </div>
+        <div class="grid nums">
+          <div class="num"><span class="v">400+ MW</span><p>data-center pipeline, mostly Bogotá<sup><a href="notes.html#src-7">[7]</a></sup></p></div>
+          <div class="num"><span class="v warn">−2.3%</span><p>firm energy vs. demand, 2026<sup><a href="notes.html#src-12">[12]</a></sup></p></div>
+          <div class="num"><span class="v">Oct 2026</span><p>Israel–Colombia free trade deal back<sup><a href="notes.html#src-14">[14]</a></sup></p></div>
+        </div>
+        <p class="honest"><b>Honest about maturity:</b> the conversion stage runs under load, but it isn't proven in a live data center yet.<sup><a href="notes.html#src-2">[2]</a></sup> So we ask for a pilot, not a fleet.</p>
+      </div>
     </div>
-    <ol class="runsheet">
-      <li><span class="t">0:00</span><h3>Team &amp; roles</h3><p>Who we are and which seat each of us plays at SolarEdge.</p></li>
-      <li><span class="t">0:30</span><h3>The hook</h3><p><q>Bogotá has the land, the fiber and the demand. It doesn't have the megawatts.</q></p></li>
-      <li><span class="t">0:50</span><h3>Why SolarEdge, why the SST</h3><p>Israeli DC-power company; one box from grid to 800 VDC; NVIDIA framework; honest about maturity.</p></li>
-      <li><span class="t">1:40</span><h3>Why Colombia, why now</h3><p>400+ MW pipeline, a power-constrained grid, and the free trade agreement back in force.</p></li>
-      <li><span class="t">2:20</span><h3>Four culture moves</h3><p>Coffee before contract · Hear the soft no · Match rank with rank · Sell certainty in Spanish. One sentence each, with a diplomat or lecture insight.</p></li>
-      <li><span class="t">3:30</span><h3>Thank-you ceremony</h3><p>Show how we close and thank, Colombian style.</p></li>
-      <li><span class="t">4:00</span><h3>The plan &amp; the ask</h3><p>Q1 warm intros and first visit · Q2 Spanish technical workshop with a local partner · Q3 paid pilot in one hall. Ask the mentor for two introductions.</p></li>
+  </div>
+</section>
+
+<!-- 4 · CULTURE: MOVES -->
+<section class="slide" id="culture" data-title="Culture tips" data-p="culture">
+  <div class="wrap">
+    <div class="head"><div><p class="kicker mono">Culture tips · CIA, GLOBE, Hofstede &amp; class</p><h2>Four moves for doing business in Bogotá.</h2></div><span class="time">2:15–3:30</span></div>
+    <div class="split" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)">
+      <div>
+        <div class="legend"><span><i style="background:var(--il)"></i>Israel</span><span><i style="background:var(--co)"></i>Colombia</span><span class="note" style="font-weight:400">Hofstede, 0–100<sup><a href="notes.html#src-16">[16]</a></sup></span></div>
+        <div class="dim"><span>Hierarchy</span><div class="bars"><div class="b il"><div class="track"><div class="fill" style="--v:13"></div></div><b>13</b></div><div class="b co"><div class="track"><div class="fill" style="--v:67"></div></div><b>67</b></div></div></div>
+        <div class="dim"><span>Individualism</span><div class="bars"><div class="b il"><div class="track"><div class="fill" style="--v:54"></div></div><b>54</b></div><div class="b co"><div class="track"><div class="fill" style="--v:13"></div></div><b>13</b></div></div></div>
+        <div class="dim"><span>Avoiding risk</span><div class="bars"><div class="b il"><div class="track"><div class="fill" style="--v:81"></div></div><b>81</b></div><div class="b co"><div class="track"><div class="fill" style="--v:80"></div></div><b>80</b></div></div></div>
+        <p class="facts"><b>GLOBE:</b> Colombia sits in the Latin America cluster (strong in-group loyalty); Israel in Latin Europe.<sup><a href="notes.html#src-17">[17]</a></sup> <b>CIA (2025 archive):</b> 49.6M people; Spanish spoken by 98.9%.<sup><a href="notes.html#src-13">[13]</a></sup></p>
+      </div>
+      <div class="grid moves">
+        <div class="move card"><span class="mono">Move 1 · Relationships</span><h3>Coffee before contract</h3><p>The first meeting decides if you're someone to work with. Arrive through a warm intro.</p><q>"¿Un tintico?"</q></div>
+        <div class="move card"><span class="mono">Move 2 · Directness</span><h3>Hear the soft no</h3><p>Israeli dugri reads as rude. Never correct anyone in front of their team.</p><q>"Lo vamos a revisar" often means not now.</q></div>
+        <div class="move card"><span class="mono">Move 3 · Hierarchy</span><h3>Match rank with rank</h3><p>Use titles, and send someone senior to the decision meeting.</p><q>"Ingeniero Rodríguez, mucho gusto."</q></div>
+        <div class="move card"><span class="mono">Move 4 · Certainty</span><h3>Sell certainty, in Spanish</h3><p>Spanish materials, a local service partner, the RETIE compliance path, a guaranteed pilot.</p><q>Both cultures score ~80 on avoiding risk.</q></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · CULTURE: FROM CLASS -->
+<section class="slide" id="class" data-title="From class" data-p="culture">
+  <div class="wrap">
+    <div class="head"><div><p class="kicker mono">Culture tips · What we learned in class</p><h2>Take the coffee. Hold the price.</h2></div><span class="time">3:30–4:20</span></div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-bottom:18px">
+      <div class="todo"><span class="mono">Guest diplomats · Tool #1</span><p>[Our top takeaway from the diplomats.]</p></div>
+      <div class="todo"><span class="mono">Thank-you ceremony · Tool #2</span><p>[How we thank a Colombian partner after the meeting.]</p></div>
+      <div class="todo"><span class="mono">Prof. Hashi's lecture</span><p>[The key idea we apply to Colombia.]</p></div>
+    </div>
+    <div class="grid dd">
+      <div class="do"><h3>Do</h3><ul>
+        <li>Arrive through a warm introduction.</li>
+        <li>Use Ingeniero/Doctora and <i>usted</i>.</li>
+        <li>Present in Spanish; leave printed copies.</li>
+        <li>Confirm interest on WhatsApp the same week.</li>
+      </ul></div>
+      <div class="dont"><h3>Don't</h3><ul>
+        <li>Open with price or a deadline.</li>
+        <li>Push for a straight "no".</li>
+        <li>Read a smile as a yes.</li>
+        <li>Start a political debate about Israel.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · PLAN & ASK -->
+<section class="slide" id="ask" data-title="Plan &amp; ask">
+  <div class="wrap">
+    <div class="head"><div><p class="kicker mono">The plan · and our ask</p><h2>From first coffee to a paid pilot in under a year.</h2></div><span class="time">4:20–4:50</span></div>
+    <ol class="plan">
+      <li><span class="mono">Q1</span><b>Warm intros &amp; first visit</b><p>Two operators in the Bogotá region, introduced through the bilateral chamber and a local integrator.</p></li>
+      <li><span class="mono">Q2</span><b>Technical workshop in Spanish</b><p>With a Colombian partner: sizing, RETIE path, service plan.</p></li>
+      <li><span class="mono">Q3</span><b>Paid pilot, one hall</b><p>Measured efficiency guarantee and an exit clause.</p></li>
     </ol>
-  </div>
-</section>
-
-<!-- 16 · AI CULTURE CLIP -->
-<section class="slide" id="clip" data-title="Our AI culture clip">
-  <div class="wrap stack">
-    <div>
-      <p class="kicker mono">Build with AI · The clip loop</p>
-      <h2>A 30-second clip for the team before the Bogotá trip.</h2>
-      <p class="deck">We run the course's loop: brief, research, prototype, critique and revise, verify and disclose. Paste the brief into your video tool, then log each round below.</p>
-    </div>
-    <div class="move-grid">
-      <div>
-        <div class="brief-head"><span class="mono">Step 1 · The brief (one message)</span><button class="btn" id="copy-brief" type="button">Copy brief</button></div>
-<div class="brief" id="brief-text">Create a 30-second animated explainer video, 16:9.
-
-Audience: Israeli engineers and salespeople at SolarEdge, an Israeli solar and power-electronics company, preparing their first business trip to Bogotá to sell power equipment to data-center operators.
-
-Country: Colombia.
-
-Three cultural points, one scene each (about 10 seconds):
-1. Coffee before contract. The first meeting builds trust (confianza). Show a coffee and lunch with the client, no laptops open.
-2. Hear the soft no. "Lo vamos a revisar" often means "not now". Never correct someone in front of their team; raise it privately.
-3. Match rank with rank. Use titles such as "Ingeniero" and "Doctora", and send a senior manager to decision meetings.
-
-Tone: warm, respectful, light humor. Modern Bogotá offices and a data center. No stereotypes: no drugs, no cartels, no sombreros.
-
-Length: 30 seconds. English voiceover, the Spanish phrases shown on screen with English subtitles. End card: "Ask · Check · Adapt".</div>
-      </div>
-      <ol class="loop">
-        <li><p><b>Brief.</b> Audience, country, three cultural points, tone, length. Done, at left.</p></li>
-        <li><p><b>Research.</b> The three points come from Moves 1–3 on this page and their sources.<sup><a href="#src-19">[19]</a><a href="#src-20">[20]</a><a href="#src-21">[21]</a></sup> Paste the relevant lines into the prompt.</p></li>
-        <li><p><b>Prototype.</b> Generate a first clip. Expect it to be wrong.<br><span class="todo-inline">[Tool used, date]</span></p></li>
-        <li><p><b>Critique and revise.</b> List exactly what is off; two or three loops is normal.<br><span class="todo-inline">[Loop 1: what was wrong · Loop 2: what changed]</span></p></li>
-        <li><p><b>Verify and disclose.</b> Check every claim against the sources, watch the final render, add an AI-use note.<br><span class="todo-inline">[Link to the final clip]</span></p></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<!-- 17 · SOURCES -->
-<section class="slide" id="sources" data-title="Sources &amp; AI disclosure">
-  <div class="wrap stack">
-    <div>
-      <p class="kicker mono">Sources and method</p>
-      <h2>Where this comes from.</h2>
-      <p class="deck">Culture guides are written by outsiders and describe tendencies, not rules. Company figures are SolarEdge's own targets. Dialogue is illustrative.</p>
-    </div>
-    <ol class="sources">
-      <li id="src-1">pv magazine, "SolarEdge outlines path to 800 V (DC) data center infrastructure," Apr 2026. <a href="https://www.pv-magazine.com/2026/04/01/solaredge-outlines-path-to-800-v-dc-data-center-infrastructure/">pv-magazine.com</a></li>
-      <li id="src-2">Business Wire, "SolarEdge advances full DC powertrain for AI data centers, publishes 800 VDC protection framework with NVIDIA," 10 Sep 2026. <a href="https://www.financialcontent.com/article/bizwire-2026-9-10-solaredge-advances-full-dc-powertrain-for-ai-data-centers-publishes-800-vdc-protection-framework-with-nvidia">financialcontent.com</a></li>
-      <li id="src-3">SolarEdge showcases MVAC-to-800 VDC AI factory power technology at OCP Global Summit, Oct 2026. <a href="https://greenstocknews.com/news/nasdaq/sedg/solaredge-showcases-mvac-to-800-vdc-ai-factory-power-technology-at-nvidia-ai-factory-mgx-ecosystem-showcase-at-ocp-global-summit-oct-12-15">greenstocknews.com</a></li>
-      <li id="src-4">Infineon and SolarEdge collaborate to advance high-efficiency power infrastructure for AI data centers. <a href="https://www.nasdaq.com/press-release/solaredge-and-infineon-collaborate-advance-high-efficiency-power-infrastructure-ai">nasdaq.com</a></li>
-      <li id="src-5">Infineon extends collaboration with SolarEdge to enable solid-state protection for 800 VDC AI data centers. <a href="https://www.eejournal.com/industry_news/infineon-extends-collaboration-with-solaredge-to-enable-solid-state-protection-for-800-vdc-ai-data-centers/">eejournal.com</a></li>
-      <li id="src-6">NVIDIA, "Why scaling AI compute performance requires a new power architecture." <a href="https://blogs.nvidia.com/blog/800-vdc-power-architecture-ai-factory">blogs.nvidia.com</a></li>
-      <li id="src-7">Industrial Info, "Colombia's US$3.43 billion data center pipeline could add more than 400 MW." <a href="https://www.industrialinfo.com/iirenergy/industry-news/article/colombias-us343-billion-data-center-pipeline-could-add-more-than-400-mw-in-new-capacity--364784">industrialinfo.com</a></li>
-      <li id="src-8">Colombia Data Center Market Investment Analysis Report 2026–2031, GlobeNewswire, Mar 2026. <a href="https://www.globenewswire.com/news-release/2026/03/11/3253608/0/en/Colombia-Data-Center-Market-Investment-Analysis-Report-2026-2031-1-44-Bn-Growth-Opportunities-in-IT-Electrical-Mechanical-Infrastructure-Cooling-Systems-General-Construction-and-Ti.html">globenewswire.com</a></li>
-      <li id="src-9">Baxtel, Bogotá D.C. data center market. <a href="https://baxtel.com/data-center/bogota-d-c">baxtel.com</a></li>
-      <li id="src-10">Portafolio, "Bogotá podría multiplicar por más de cinco su capacidad de centros de datos: este es el principal freno." <a href="https://www.portafolio.co/tecnologia/bogota-podria-multiplicar-por-mas-de-cinco-su-capacidad-de-centros-de-datos-este-es-el-principal-freno-504850">portafolio.co</a></li>
-      <li id="src-11">Valora Analitik, interview with Enlaza: industrial projects in Bogotá held back by lack of power. <a href="https://www.valoraanalitik.com/proyectos-industriales-en-bogota-han-tenido-que-ser-frenados-por-falta-de-energia-gerente-de-enlaza/">valoraanalitik.com</a></li>
-      <li id="src-12">The Rio Times, "Colombia firm energy deficit widens through 2030." <a href="https://www.riotimesonline.com/colombia-acolgen-firm-energy-deficit-el-nino-april-2026/">riotimesonline.com</a></li>
-      <li id="src-13">CIA, The World Factbook: Colombia, 2025 archive edition. The Factbook was discontinued in February 2026; figures are taken from the last published edition. <a href="https://www.cia.gov/the-world-factbook/about/archives/">cia.gov archives</a></li>
-      <li id="src-14">Al-Monitor, "Colombia opens embassy in Jerusalem, restores free trade deal with Israel," Oct 2026. <a href="https://www.al-monitor.com/originals/2026/10/colombia-opens-embassy-jerusalem-restores-free-trade-deal-israel">al-monitor.com</a></li>
-      <li id="src-15">Wikipedia, Colombia–Israel relations. <a href="https://en.wikipedia.org/wiki/Colombia%E2%80%93Israel_relations">wikipedia.org</a></li>
-      <li id="src-16">Hofstede's cultural dimensions, country scores (via Hofstede Insights tables). <a href="https://en.wikipedia.org/wiki/Cultural_dimensions_theory">wikipedia.org</a> · <a href="https://www.theculturefactor.com/country-comparison-tool">theculturefactor.com</a></li>
-      <li id="src-17">GLOBE Project, country and cluster results. <a href="https://globeproject.com/results/countries/COL%3Fmenu=list.html">Colombia</a> · <a href="https://globeproject.com/results/countries/ISR%3Fmenu=list.html">Israel</a> · <a href="https://openstax.org/books/principles-management/pages/6-3-the-globe-framework">OpenStax summary</a></li>
-      <li id="src-18">Stocktwits, "SolarEdge targets $2.4B revenue by 2029," 2026 Investor Day. <a href="https://stocktwits.com/news-articles/markets/equity/solaredge-targets-2-4-b-revenue-by-2029-a-look-at-some-highlights-from-its-2026-investor-day/cZtajz2RJ6K">stocktwits.com</a></li>
-      <li id="src-19">SBS Cultural Atlas, Colombian culture: business culture. <a href="https://culturalatlas.sbs.com.au/colombian-culture/colombian-culture-business-culture">culturalatlas.sbs.com.au</a></li>
-      <li id="src-20">Biz Latin Hub, business etiquette in Colombia. <a href="https://www.bizlatinhub.com/business-etiquette-colombia">bizlatinhub.com</a></li>
-      <li id="src-21">Course sample briefing, "Colombia," Business Without Borders (Reichman University). <a href="https://soundguyai.github.io/RuniLectures/colombia/">soundguyai.github.io</a></li>
-    </ol>
-    <div class="ai">
-      <p class="mono" style="margin:0 0 8px;color:var(--co-ink)">AI disclosure</p>
-      <p style="margin:0">This page was built with an AI workflow. Claude (Anthropic) ran the web research, drafted the text and wrote the page code. The team reviewed the content, chose what to keep, and added the class takeaways. Every factual claim links to its source above; check figures before quoting them. No AI-generated images are used on this page. The culture clip is AI-generated with <span style="color:var(--todo)">[video tool]</span> from the brief above.</p>
+    <div class="split" style="margin-top:28px;align-items:end">
+      <p class="ask">Our ask: <em>two introductions</em> to data-center operators in Bogotá.</p>
+      <div class="ai"><span class="mono">AI use &amp; sources</span><p>Built with an AI workflow: Claude (Anthropic) for research, text, this page and the animation. The team reviewed and edited it. All 21 sources and the full briefing are in the <a href="notes.html">notes</a>.</p></div>
     </div>
   </div>
 </section>
 
 </main>
-<footer class="end"><div class="wrap">Business Without Borders · Assignment #1, Part 2 · Student work, not an official SolarEdge publication.</div></footer>
 
 <script>
 (function(){
   const slides=[...document.querySelectorAll('section.slide')];
   const counter=document.getElementById('counter');
-  const list=document.getElementById('toc-list');
-  const toc=document.getElementById('toc');
+  const dots=document.getElementById('dots');
   let cur=0;
   slides.forEach((s,i)=>{
-    const li=document.createElement('li');
     const a=document.createElement('a');
-    a.href='#'+s.id;
-    a.innerHTML='<b>'+String(i+1).padStart(2,'0')+'</b><span></span>';
-    a.querySelector('span').textContent=s.dataset.title.replace('&amp;','&');
-    a.addEventListener('click',()=>{toc.open=false});
-    li.appendChild(a);list.appendChild(li);
+    a.href='#'+s.id;a.dataset.p=s.dataset.p||'';
+    a.setAttribute('aria-label',(i+1)+'. '+s.dataset.title.replace('&amp;','&'));
+    dots.appendChild(a);
   });
-  const links=[...list.querySelectorAll('a')];
-  function setCur(i){
-    cur=i;counter.textContent=(i+1)+' / '+slides.length;
-    links.forEach((l,j)=>l.setAttribute('aria-current',j===i?'true':'false'));
-  }
+  const dl=[...dots.children];
+  function setCur(i){cur=i;counter.textContent=(i+1)+' / '+slides.length;dl.forEach((d,j)=>d.setAttribute('aria-current',j===i?'true':'false'))}
   setCur(0);
-  const io=new IntersectionObserver(es=>{
-    es.forEach(e=>{if(e.isIntersecting){setCur(slides.indexOf(e.target))}});
-  },{rootMargin:'-35% 0px -60% 0px'});
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setCur(slides.indexOf(e.target))})},{rootMargin:'-45% 0px -50% 0px'});
   slides.forEach(s=>io.observe(s));
   function go(d){
     const i=Math.max(0,Math.min(slides.length-1,cur+d));
@@ -865,41 +349,16 @@ Length: 30 seconds. English voiceover, the Spanish phrases shown on screen with 
   document.getElementById('prev').addEventListener('click',()=>go(-1));
   document.getElementById('next').addEventListener('click',()=>go(1));
   document.addEventListener('keydown',e=>{
-    if(e.target.closest('input,textarea,select,[contenteditable]')||e.metaKey||e.ctrlKey||e.altKey)return;
-    if(e.key==='ArrowRight'){e.preventDefault();go(1)}
-    if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}
-    if(e.key==='Escape')toc.open=false;
+    if(e.target.closest('input,textarea,select,video,[contenteditable]')||e.metaKey||e.ctrlKey||e.altKey)return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(1)}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}
   });
-  document.addEventListener('click',e=>{if(toc.open&&!toc.contains(e.target))toc.open=false});
 
-  // Copy the clip brief
-  const cb=document.getElementById('copy-brief');
-  const bt=document.getElementById('brief-text');
-  if(cb&&bt){
-    cb.addEventListener('click',()=>{
-      const done=()=>{cb.textContent='Copied';setTimeout(()=>{cb.textContent='Copy brief'},1800)};
-      const fallback=()=>{const r=document.createRange();r.selectNodeContents(bt);const s=getSelection();s.removeAllRanges();s.addRange(r);cb.textContent='Selected, press Ctrl/Cmd+C'};
-      try{navigator.clipboard.writeText(bt.innerText).then(done,fallback)}catch(_){fallback()}
-    });
-  }
-
-  // Listen: read the current section aloud
-  const btn=document.getElementById('listen');
-  if('speechSynthesis' in window && typeof SpeechSynthesisUtterance!=='undefined'){
-    btn.hidden=false;
-    const stop=()=>{try{speechSynthesis.cancel()}catch(_){};btn.setAttribute('aria-pressed','false')};
-    btn.addEventListener('click',()=>{
-      if(btn.getAttribute('aria-pressed')==='true'){stop();return}
-      try{
-        const text=slides[cur].innerText.replace(/\[\d+\]/g,'').replace(/\s+/g,' ');
-        const u=new SpeechSynthesisUtterance(text);
-        u.lang='en-US';u.rate=1;
-        u.onend=u.onerror=()=>btn.setAttribute('aria-pressed','false');
-        speechSynthesis.cancel();speechSynthesis.speak(u);
-        btn.setAttribute('aria-pressed','true');
-      }catch(_){stop()}
-    });
-  }
+  // Video: play the exported MP4 when it sits next to this page; otherwise show the link card.
+  const v=document.getElementById('film'), fb=document.getElementById('vfall');
+  v.addEventListener('loadedmetadata',()=>{v.hidden=false;fb.hidden=true});
+  v.addEventListener('error',()=>{v.hidden=true;fb.hidden=false});
+  v.load();
 })();
 </script>
 
