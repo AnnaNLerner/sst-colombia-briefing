@@ -220,6 +220,11 @@ img.avatar{object-fit:cover;border:2px solid var(--il);background:var(--il-soft)
 .qr #qr{width:168px;height:168px}
 .qr #qr img,.qr #qr canvas{width:168px!important;height:168px!important;display:block}
 .qr figcaption{font:600 .8rem var(--f-body);color:#0E1A2B}
+.endslide{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,3.5vh,36px);text-align:center;min-height:calc(100svh - 160px)}
+.endslide .qr{padding:20px}
+.endslide .qr #qr,.endslide .qr #qr img,.endslide .qr #qr canvas{width:clamp(200px,36svh,340px)!important;height:clamp(200px,36svh,340px)!important}
+.endslide .qr figcaption{font-size:1rem}
+.endslide .note{font-size:clamp(1.05rem,1.4vw,1.3rem);max-width:62ch;margin:0}
 
 /* close */
 .plan{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -285,7 +290,7 @@ img.avatar{object-fit:cover;border:2px solid var(--il);background:var(--il-soft)
     <nav class="pillars" aria-label="Pitch parts">
       <a class="pillar" href="#company" style="--c:var(--il)"><b>Company</b><span>Team names, photos, simulated roles</span></a>
       <a class="pillar" href="#product" style="--c:var(--ok)"><b>Product</b><span>Why this Israeli company + the SST</span></a>
-      <a class="pillar" href="#market" style="--c:var(--co-ink)"><b>The numbers</b><span>Market, why they buy, the pilot</span></a>
+      <a class="pillar" href="#market" style="--c:var(--co-ink)"><b>The numbers</b><span>The market and the 99%</span></a>
     </nav>
   </div>
 </section>
@@ -377,26 +382,7 @@ img.avatar{object-fit:cover;border:2px solid var(--il);background:var(--il-soft)
   </div>
 </section>
 
-<!-- 5 · OFFER & ASK -->
-<section class="slide" id="ask" data-title="Offer &amp; ask">
-  <div class="wrap">
-    <div class="head"><div><p class="kicker mono">The offer · and our ask</p><h2>A paid pilot on one 2 MW row, inside a year.</h2></div></div>
-    <ol class="plan">
-      <li><span class="mono">Q1 · Intros</span><b>ODATA and Scala</b><p>248 MW planned between them in Colombia.<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-7">[7]</a><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-9">[9]</a></sup> First visit with a local integrator.</p></li>
-      <li><span class="mono">Q2 · Workshop</span><b>Size it, in Spanish</b><p>Load profile, RETIE certification path, service plan with a Colombian partner.</p></li>
-      <li><span class="mono">Q3 · Pilot</span><b>One 2 MW row on 800 VDC</b><p>NVIDIA's 800 VDC row power, due 2027.<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-6">[6]</a></sup> Measured efficiency guarantee and an exit clause.</p></li>
-    </ol>
-    <div class="closer">
-      <div>
-        <p class="ask">Our ask: <em>two introductions</em> to data-center operators in Bogotá.</p>
-        <p class="note" style="margin-top:16px;max-width:70ch">Built with two AI tools: Claude (Anthropic) for research and the page, Higgsfield for the video. We wrote the briefs, checked every number and own the result. Sources and full AI disclosure in the <a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html">notes</a>.</p>
-      </div>
-      <figure class="qr"><div id="qr" role="img" aria-label="QR code to annanlerner.github.io/sst-colombia-briefing"></div><figcaption>Scan to open this pitch</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<!-- 6 · CULTURE TIPS -->
+<!-- 5 · CULTURE TIPS -->
 <section class="slide" id="culture" data-title="Culture tips" data-p="culture">
   <div class="wrap">
     <div class="head"><div><p class="kicker mono">Culture tips · how to sell it in Colombia</p><h2>Four moves, with a do and a don't each.</h2></div></div>
@@ -418,7 +404,7 @@ img.avatar{object-fit:cover;border:2px solid var(--il);background:var(--il-soft)
   </div>
 </section>
 
-<!-- 7 · CULTURE TIPS: FROM CLASS -->
+<!-- 6 · CULTURE TIPS: FROM CLASS -->
 <section class="slide" id="class" data-title="From class" data-p="culture">
   <div class="wrap">
     <div class="head"><div><p class="kicker mono">Culture tips · from class</p><h2>What the room taught us.</h2></div></div>
@@ -426,6 +412,16 @@ img.avatar{object-fit:cover;border:2px solid var(--il);background:var(--il-soft)
       <div class="move card"><span class="mono">Tool #1 · Reading the diplomats</span><h3>Dress up a level</h3><p>What we saw: the guest diplomats dressed very formally, choosing their outfits by what they understood the culture expected.</p><q>Dress is the first thing they read.</q><p class="pm"><span class="p">Suit and tie in Bogotá, even for a site visit</span><span class="m">Israeli casual: jeans, open collar, sandals</span></p></div>
       <div class="move card"><span class="mono">Tool #2 · Our thank-you ceremony</span><h3>Give a gift with a story</h3><p>What we did: Anna thanked Colombia's ambassador with a gift made in Sderot, tied to Hanukkah, the season, and to Israeli resilience.</p><q>The story is the gift.</q><p class="pm"><span class="p">Say where it was made, and why it matters</span><span class="m">A pricey gift, or one with just a logo</span></p></div>
       <div class="move card"><span class="mono">Prof. Niron Hashai's lecture</span><h3>Distance is more than kilometers</h3><p>Cultural, administrative, geographic and economic distance all raise the cost of doing business. Israel and Colombia are far apart on hierarchy and individualism, close on avoiding risk (slide 7).</p><q>Lean on what's shared, bridge what isn't.</q><p class="pm"><span class="p">Shared ground: guarantees, a pilot, certainty</span><span class="m">Skipping the gaps: rank and relationships</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · SCAN & SOURCES -->
+<section class="slide" id="end" data-title="Scan &amp; sources">
+  <div class="wrap">
+    <div class="endslide">
+      <figure class="qr"><div id="qr" role="img" aria-label="QR code to annanlerner.github.io/sst-colombia-briefing"></div><figcaption>Scan to open this pitch</figcaption></figure>
+      <p class="note">Built with two AI tools: Claude (Anthropic) for research and the page, Higgsfield for the video. We wrote the briefs, checked every number and own the result. Sources and full AI disclosure in the <a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html">notes</a>.</p>
     </div>
   </div>
 </section>
