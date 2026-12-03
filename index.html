@@ -89,14 +89,14 @@ h3{font-size:1.15rem;font-weight:700;font-stretch:90%;line-height:1.2}
 .meta li{display:flex;flex-direction:column}
 .meta .mono{color:var(--muted);font-size:.68rem}
 .meta b{font-family:var(--f-display);font-stretch:88%;font-size:1.05rem}
-.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:28px}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:clamp(12px,2.4vh,28px)}
 .pillar{display:block;min-width:0;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:8px;padding:12px 14px}
 .pillar:hover{border-color:var(--ink);border-top-color:var(--c)}
 .pillar b{font-family:var(--f-display);font-stretch:88%;font-size:1.1rem;display:block;color:var(--c)}
 .pillar span{font-size:.92rem;color:var(--muted)}
 
 /* title diagram */
-.sld{max-width:min(1180px,110svh);margin:22px 0 0;overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.sld{max-width:min(1180px,100svh);margin:clamp(12px,2vh,22px) 0 0;overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .sld svg{display:block;min-width:660px;width:100%;height:auto}
 .sld text{font-family:var(--f-mono);font-size:12px;fill:var(--muted);letter-spacing:.04em}
 .sld .t-strong{fill:var(--ink);font-weight:600}
