@@ -95,13 +95,13 @@ h3{font-size:1.15rem;font-weight:700;font-stretch:90%;line-height:1.2}
 .pillar b{font-family:var(--f-display);font-stretch:88%;font-size:1.1rem;display:block;color:var(--c)}
 .pillar span{font-size:.92rem;color:var(--muted)}
 .seco{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(12px,2.4vh,28px)}
-.seco .card{padding:10px 14px;border-top:4px solid var(--ok)}
+.seco .card{padding:8px 14px;border-top:4px solid var(--ok)}
 .seco .v{color:var(--ink);font-size:clamp(1.5rem,2.4vw,2rem)}
 .seco p{margin-top:.2em}
 @media (max-width:900px){.seco{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* title diagram */
-.sld{max-width:min(1180px,92svh);margin:clamp(12px,2vh,22px) 0 0;overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.sld{max-width:min(1180px,88svh);margin:clamp(12px,2vh,22px) 0 0;overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .sld svg{display:block;min-width:660px;width:100%;height:auto}
 .sld text{font-family:var(--f-mono);font-size:12px;fill:var(--muted);letter-spacing:.04em}
 .sld .t-strong{fill:var(--ink);font-weight:600}
@@ -238,6 +238,12 @@ img.avatar{object-fit:cover;border:2px solid var(--il);background:var(--il-soft)
 .plan p{margin:0;font-size:.95rem}
 .ask{font-family:var(--f-display);font-stretch:80%;font-weight:800;font-size:clamp(1.5rem,2.8vw,2.1rem);line-height:1.15;max-width:30ch;margin:0}
 .ask em{font-style:normal;color:var(--co-ink)}
+html.shot{scroll-behavior:auto;scroll-padding-top:0;scroll-snap-type:none}
+html.shot .bar{display:none!important}
+html.shot .slide{min-height:100svh}
+html.shot .slide:not(.on){display:none}
+html.shot #film{display:none!important}
+html.shot #vfall{display:flex!important}
 </style>
 
 <div class="bar" role="navigation" aria-label="Slide controls">
@@ -249,6 +255,7 @@ img.avatar{object-fit:cover;border:2px solid var(--il);background:var(--il-soft)
       <span class="counter" id="counter" aria-live="polite">1 / 8</span>
       <button class="btn" id="next" type="button" aria-label="Next slide">→</button>
       <a class="btn" href="https://annanlerner.github.io/sst-colombia-briefing/notes.html">Notes</a>
+      <a class="btn btn-pdf" href="pitch.pdf" download="SolarEdge-SST-Colombia-pitch.pdf">Download PDF</a>
     </div>
   </div>
 </div>
@@ -415,7 +422,7 @@ img.avatar{object-fit:cover;border:2px solid var(--il);background:var(--il-soft)
     <div class="grid tools">
       <div class="move card"><span class="mono">Tool #1 · Reading the diplomats</span><h3>Dress up a level</h3><p>What we saw: the guest diplomats dressed very formally, choosing their outfits by what they understood the culture expected.</p><q>Dress is the first thing they read.</q><p class="pm"><span class="p">Suit and tie in Bogotá, even for a site visit</span><span class="m">Israeli casual: jeans, open collar, sandals</span></p></div>
       <div class="move card"><span class="mono">Tool #2 · Our thank-you ceremony</span><h3>Give a gift with a story</h3><p>What we did: Anna thanked Colombia's ambassador with a gift made in Sderot, tied to Hanukkah, the season, and to Israeli resilience.</p><q>The story is the gift.</q><p class="pm"><span class="p">Say where it was made, and why it matters</span><span class="m">A pricey gift, or one with just a logo</span></p></div>
-      <div class="move card"><span class="mono">Prof. Niron Hashai's lecture</span><h3>Distance is more than kilometers</h3><p>Cultural, administrative, geographic and economic distance all raise the cost of doing business. Israel and Colombia are far apart on hierarchy and individualism, close on avoiding risk (slide 7).</p><q>Lean on what's shared, bridge what isn't.</q><p class="pm"><span class="p">Shared ground: guarantees, a pilot, certainty</span><span class="m">Skipping the gaps: rank and relationships</span></p></div>
+      <div class="move card"><span class="mono">Prof. Niron Hashai's lecture</span><h3>Distance is more than kilometers</h3><p>Cultural, administrative, geographic and economic distance all raise the cost of doing business. Israel and Colombia are far apart on hierarchy and individualism, close on avoiding risk (slide 5).</p><q>Lean on what's shared, bridge what isn't.</q><p class="pm"><span class="p">Shared ground: guarantees, a pilot, certainty</span><span class="m">Skipping the gaps: rank and relationships</span></p></div>
     </div>
   </div>
 </section>
@@ -435,6 +442,8 @@ img.avatar{object-fit:cover;border:2px solid var(--il);background:var(--il-soft)
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 (function(){
+  const shot=new URLSearchParams(location.search).get('shot');
+  if(shot!==null){document.documentElement.classList.add('shot');const t=document.getElementById(shot);if(t)t.classList.add('on');}
   const slides=[...document.querySelectorAll('section.slide')];
   const counter=document.getElementById('counter');
   const dots=document.getElementById('dots');
