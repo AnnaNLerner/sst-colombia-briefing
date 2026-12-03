@@ -36,7 +36,7 @@
   --ok:#4CC38A; --ok-soft:#10291F; --no:#F07A63; --todo:#B79BFF; --todo-soft:#221A38; color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:56px;scroll-snap-type:y proximity}
+html{font-size:clamp(16px,1.45vw,24px);scroll-behavior:smooth;scroll-padding-top:56px;scroll-snap-type:y proximity}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
@@ -393,7 +393,7 @@ h3{font-size:1.15rem;font-weight:700;font-stretch:90%;line-height:1.2}
     <div class="closer">
       <div>
         <p class="ask">Our ask: <em>two introductions</em> to data-center operators in Bogotá.</p>
-        <p class="note" style="margin-top:16px;max-width:70ch">Built with AI: Claude (Anthropic) for research and the page, Higgsfield for the video. We wrote the briefs, checked every number and own the result. Sources and full AI disclosure in the <a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html">notes</a>.</p>
+        <p class="note" style="margin-top:16px;max-width:70ch">Built with two AI tools: Claude (Anthropic) for research and the page, Higgsfield for the video. We wrote the briefs, checked every number and own the result. Sources and full AI disclosure in the <a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html">notes</a>.</p>
       </div>
       <figure class="qr"><div id="qr" role="img" aria-label="QR code to annanlerner.github.io/sst-colombia-briefing"></div><figcaption>Scan to open this pitch</figcaption></figure>
     </div>

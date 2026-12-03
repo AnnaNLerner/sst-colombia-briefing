@@ -31,7 +31,7 @@
   --ok:#4CC38A; --todo:#B79BFF; --todo-soft:#221A38; color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
+html{font-size:clamp(17px,1.3vw,20px);scroll-behavior:smooth;scroll-padding-top:64px}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
@@ -226,9 +226,9 @@ footer{padding-block:28px 44px;color:var(--muted);font-size:.88rem}
     <div class="ai">
       <p style="margin:0">We built this assignment with an AI workflow, as the course asks, and we disclose it here.</p>
       <ul>
-        <li><b>Claude (Anthropic), in Claude Code:</b> web research, first drafts of the text, the pitch and notes pages, and publishing to GitHub Pages.</li>
-        <li><b>The video (slide 3):</b> our 48-second, 8-scene video, AI-generated with Higgsfield, an AI video generator, from our script and briefs. A first draft was made with Claude's animation tool.</li>
-        <li><b>The team:</b> chose the company, wrote and changed the briefs, judged every round ("too long", "music too AI", "link broken", voice tried and dropped), checked the sources, and owns the final result.</li>
+        <li><b>AI tool 1 · Claude (Anthropic), in Claude Code:</b> web research, the market and power numbers, first drafts of the text, the pitch and notes pages, and publishing to GitHub Pages.</li>
+        <li><b>AI tool 2 · Higgsfield:</b> our 48-second, 8-scene video on slide 3, AI-generated with Higgsfield, an AI video generator, from our script and briefs. A first draft was made with Claude's animation tool.</li>
+        <li><b>The team:</b> chose the company, turned the pitch from culture to sales, wrote and changed the briefs, judged every round ("too long", "music too AI", "link broken", voice tried and dropped), checked the sources, and owns the final result.</li>
         <li><b>Not AI:</b> our notes from the diplomats, the thank-you ceremony and Prof. Hashai's lecture.</li>
       </ul>
     </div>
