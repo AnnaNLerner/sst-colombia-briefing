@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-/* Layout: a seven-slide pitch deck on one page, one slide per screen.
+/* Layout: an eight-slide pitch deck on one page, one slide per screen.
    Colors: Company = blue, Product = green, Market, value & culture tips = gold. */
 :root{
   --bg:#F3F5F8; --surface:#FFFFFF; --ink:#0E1A2B; --muted:#56637A; --line:#D5DCE6;
@@ -196,6 +196,14 @@ h3{font-size:1.15rem;font-weight:700;font-stretch:90%;line-height:1.2}
 .move .pm .m::before{content:"\2212";color:var(--no)}
 .move q{margin-top:4px}
 
+/* from class */
+.tools{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+@media (max-width:820px){.tools{grid-template-columns:1fr}}
+.tools .move p{margin-top:6px}
+.todo{border:1.5px dashed var(--todo);background:var(--todo-soft);border-radius:8px;padding:14px 16px}
+.todo .mono{color:var(--todo);display:block;margin-bottom:4px}
+.todo p{margin:0;font-size:.95rem}
+
 /* close: loop + QR */
 .closer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,3vw,40px);align-items:end;margin-top:24px}
 @media (max-width:760px){.closer{grid-template-columns:1fr}}
@@ -221,7 +229,7 @@ h3{font-size:1.15rem;font-weight:700;font-stretch:90%;line-height:1.2}
     <nav class="dots" id="dots" aria-label="Slides"></nav>
     <div class="ctrl">
       <button class="btn" id="prev" type="button" aria-label="Previous slide">←</button>
-      <span class="counter" id="counter" aria-live="polite">1 / 7</span>
+      <span class="counter" id="counter" aria-live="polite">1 / 8</span>
       <button class="btn" id="next" type="button" aria-label="Next slide">→</button>
       <a class="btn" href="https://annanlerner.github.io/sst-colombia-briefing/notes.html">Notes</a>
     </div>
@@ -427,6 +435,18 @@ h3{font-size:1.15rem;font-weight:700;font-stretch:90%;line-height:1.2}
         <div class="move card"><span class="mono">Move 3 · Hierarchy</span><h3>Match rank with rank</h3><q>"Ingeniero Rodríguez, mucho gusto."</q><p class="pm"><span class="p">Send someone senior</span><span class="m">Rotate a new face onto the account</span></p></div>
         <div class="move card"><span class="mono">Move 4 · Certainty</span><h3>Sell certainty, in Spanish</h3><q>Both score ~80 on avoiding risk</q><p class="pm"><span class="p">Spanish deck, local partner, pilot guarantee</span><span class="m">Promise what isn't proven yet</span></p></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · CULTURE TIPS: FROM CLASS -->
+<section class="slide" id="class" data-title="From class" data-p="culture">
+  <div class="wrap">
+    <div class="head"><div><p class="kicker mono">Culture tips · from class</p><h2>What the room taught us.</h2></div></div>
+    <div class="grid tools">
+      <div class="move card"><span class="mono">Tool #1 · Reading the diplomats</span><h3>Dress up a level</h3><p>What we saw: the guest diplomats dressed very formally, choosing their outfits by what they understood the culture expected.</p><q>Dress is the first thing they read.</q><p class="pm"><span class="p">Suit and tie in Bogotá, even for a site visit</span><span class="m">Israeli casual: jeans, open collar, sandals</span></p></div>
+      <div class="todo"><span class="mono">Tool #2 · Our thank-you ceremony</span><p>[What we learned about the diplomat, the gift and how it joins Colombian symbols with Israeli heritage, and the tip we take from it]</p></div>
+      <div class="todo"><span class="mono">Prof. Niron Hashai's lecture</span><p>[His key idea, and how we apply it to selling the SST in Colombia]</p></div>
     </div>
   </div>
 </section>
