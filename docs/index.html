@@ -166,6 +166,10 @@ img.avatar{object-fit:cover;border:2px solid var(--il);background:var(--il-soft)
 .efft i.sst{background:var(--ok)}
 .eff-win > span,.eff-win > b{color:var(--ok)}
 .eff-win > b{font-size:1.5rem}
+.win{display:flex;align-items:center;gap:clamp(14px,2vw,28px);margin-top:clamp(14px,2.2vh,24px);border:2px solid var(--ok);background:var(--ok-soft);border-radius:10px;padding:clamp(10px,1.6vh,16px) clamp(16px,2vw,24px)}
+.win .v{font-family:var(--f-display);font-stretch:80%;font-weight:900;font-size:clamp(2.6rem,4.4vw,3.8rem);line-height:1;color:var(--ok)}
+.win p{margin:0;font-size:1.15rem}
+.win b{color:var(--ok)}
 .effax{margin-top:-4px}
 .axt{position:relative;height:1.2em;font-family:var(--f-mono);font-size:.7rem;color:var(--muted)}
 .axt em{position:absolute;top:0;transform:translateX(-50%);font-style:normal}
@@ -369,41 +373,11 @@ img.avatar{object-fit:cover;border:2px solid var(--il);background:var(--il-soft)
         <div class="num card"><span class="v">24 MW</span><p>Scala's next Bogotá site, due Q4 2026<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-9">[9]</a></sup></p></div>
       </div>
     </div>
+    <div class="win"><span class="v">99%</span><p><b>SolarEdge SST efficiency</b>, grid to chip, all DC. Today's AC chain: 70–90%. Every megawatt saved is one the operator doesn't have to wait for.<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-1">[1]</a></sup></p></div>
   </div>
 </section>
 
-<!-- 5 · WHY THEY BUY -->
-<section class="slide" id="value" data-title="Why they buy" data-p="market">
-  <div class="wrap">
-    <div class="head"><div><p class="kicker mono">Why they buy · power is the brake</p><h2>Colombia is short on megawatts. The SST wastes fewer of them.</h2></div></div>
-    <div class="split">
-      <div class="grid" style="gap:14px">
-        <div class="grid stats3">
-          <div class="num"><span class="v warn">−6.8%</span><p>guaranteed supply vs. demand by 2030, from −2.3% in 2026 (Acolgen, XM data)<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-12">[12]</a></sup></p></div>
-          <div class="num"><span class="v warn">55 months</span><p>average delay on new transmission lines<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-12">[12]</a></sup></p></div>
-          <div class="num"><span class="v warn">~2 years</span><p>Bogotá's grid couldn't take new large loads: "months, if not a couple of years" (Enlaza)<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-11">[11]</a></sup></p></div>
-        </div>
-        <div class="calc">
-          <span class="mono">Our arithmetic</span>
-          <p>On the 400 MW pipeline, going from today's best AC chain (90%) to SolarEdge's 99% saves about <b>40 MW</b> of grid power. That's four times Bogotá's biggest running data center today (Ascenty, 10 MW).<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-7">[7]</a><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-9">[9]</a></sup></p>
-        </div>
-      </div>
-      <div>
-        <p class="mono chart-h">Grid-to-chip efficiency, by power design (SolarEdge's analysis)<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-1">[1]</a></sup></p>
-        <div class="eff">
-          <div class="effrow"><span>Today's AC chain</span><div class="efft"><i style="--a:0;--b:66.7"></i></div><b>70–90%</b></div>
-          <div class="effrow"><span>UPS moved to DC</span><div class="efft"><i style="--a:0;--b:86.7"></i></div><b>91–96%</b></div>
-          <div class="effrow"><span>Early SST step</span><div class="efft"><i style="--a:0;--b:90"></i></div><b>94–97%</b></div>
-          <div class="effrow eff-win"><span>SolarEdge SST, all DC</span><div class="efft"><i class="sst" style="--a:0;--b:96.7"></i></div><b>99%</b></div>
-          <div class="effrow effax" aria-hidden="true"><span></span><div class="axt"><em style="left:0">70%</em><em style="left:33.3%">80%</em><em style="left:66.7%">90%</em><em style="left:100%">100%</em></div><b></b></div>
-        </div>
-        <p class="note" style="margin-top:10px">Today's chain loses 10–30% of input power in conversions.<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-1">[1]</a></sup> Every point saved is power the operator doesn't have to wait for.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 6 · OFFER & ASK -->
+<!-- 5 · OFFER & ASK -->
 <section class="slide" id="ask" data-title="Offer &amp; ask">
   <div class="wrap">
     <div class="head"><div><p class="kicker mono">The offer · and our ask</p><h2>A paid pilot on one 2 MW row, inside a year.</h2></div></div>
@@ -422,7 +396,7 @@ img.avatar{object-fit:cover;border:2px solid var(--il);background:var(--il-soft)
   </div>
 </section>
 
-<!-- 7 · CULTURE TIPS -->
+<!-- 6 · CULTURE TIPS -->
 <section class="slide" id="culture" data-title="Culture tips" data-p="culture">
   <div class="wrap">
     <div class="head"><div><p class="kicker mono">Culture tips · how to sell it in Colombia</p><h2>Four moves, with a do and a don't each.</h2></div></div>
@@ -444,7 +418,7 @@ img.avatar{object-fit:cover;border:2px solid var(--il);background:var(--il-soft)
   </div>
 </section>
 
-<!-- 8 · CULTURE TIPS: FROM CLASS -->
+<!-- 7 · CULTURE TIPS: FROM CLASS -->
 <section class="slide" id="class" data-title="From class" data-p="culture">
   <div class="wrap">
     <div class="head"><div><p class="kicker mono">Culture tips · from class</p><h2>What the room taught us.</h2></div></div>
