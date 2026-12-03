@@ -3,13 +3,13 @@
 <title>SST Colombia Briefing</title>
 <meta name="robots" content="noindex, nofollow, noimageindex">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="A pitch: SolarEdge's solid-state transformer for AI data centers in Colombia, with the market numbers and a pilot offer.">
+<meta name="description" content="A pitch: SolarEdge's solid-state transformer for AI data centers in Colombia, with the market numbers, a pilot offer and culture tips.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-/* Layout: a six-slide pitch deck on one page, one slide per screen.
-   Colors: Company = blue, Product = green, Market & value = gold. */
+/* Layout: a seven-slide pitch deck on one page, one slide per screen.
+   Colors: Company = blue, Product = green, Market, value & culture tips = gold. */
 :root{
   --bg:#F3F5F8; --surface:#FFFFFF; --ink:#0E1A2B; --muted:#56637A; --line:#D5DCE6;
   --il:#1C5CCB; --il-soft:#E3ECFB;
@@ -51,7 +51,7 @@ sup a{font-family:var(--f-mono);font-size:.66rem;text-decoration:none}
 .bar-title span{color:var(--muted);font-weight:500}
 .dots{display:flex;gap:6px}
 .dots a{width:28px;height:6px;border-radius:3px;background:var(--line);display:block}
-.dots a[data-p="company"]{--c:var(--il)} .dots a[data-p="product"]{--c:var(--ok)} .dots a[data-p="market"]{--c:var(--co)} .dots a{--c:var(--ink)}
+.dots a[data-p="company"]{--c:var(--il)} .dots a[data-p="product"]{--c:var(--ok)} .dots a[data-p="market"]{--c:var(--co)} .dots a[data-p="culture"]{--c:var(--co)} .dots a{--c:var(--ink)}
 .dots a[aria-current="true"]{background:var(--c)}
 .ctrl{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .btn{font:600 .85rem/1 var(--f-body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px;padding:8px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
@@ -65,7 +65,7 @@ sup a{font-family:var(--f-mono);font-size:.66rem;text-decoration:none}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 .kicker{display:flex;align-items:center;gap:10px;margin:0 0 10px;color:var(--muted)}
 .kicker::before{content:"";width:26px;height:4px;border-radius:2px;background:var(--pc,var(--ink))}
-.slide[data-p="company"]{--pc:var(--il)} .slide[data-p="product"]{--pc:var(--ok)} .slide[data-p="market"]{--pc:var(--co)}
+.slide[data-p="company"]{--pc:var(--il)} .slide[data-p="product"]{--pc:var(--ok)} .slide[data-p="market"]{--pc:var(--co)} .slide[data-p="culture"]{--pc:var(--co)}
 .time{font-family:var(--f-mono);font-size:.75rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
 h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
 h2{font-size:clamp(1.9rem,3.6vw,2.9rem);font-weight:800;font-stretch:78%;line-height:1.04;letter-spacing:-.01em;max-width:32ch}
@@ -168,6 +168,34 @@ h3{font-size:1.15rem;font-weight:700;font-stretch:90%;line-height:1.2}
 .axt em:last-child{transform:translateX(-100%)}
 @media (max-width:520px){.effrow{grid-template-columns:6.5em minmax(0,1fr) 4.2em}.mwrow{grid-template-columns:6.5em minmax(0,1fr)}}
 
+/* culture */
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-weight:600;font-size:.92rem;margin-bottom:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:-1px}
+.dim{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.dim:last-of-type{border-bottom:1px solid var(--line)}
+.dim > span{font-weight:700;font-size:.95rem}
+.bars{display:grid;gap:4px}
+.b{display:grid;grid-template-columns:1fr 2.2em;gap:8px;align-items:center}
+.track{height:10px;background:var(--line);border-radius:2px;overflow:hidden}
+.fill{height:100%;width:calc(var(--v) * 1%)}
+.b.il .fill{background:var(--il)} .b.co .fill{background:var(--co)}
+.b b{font-family:var(--f-mono);font-size:.8rem;text-align:right}
+.facts{font-size:.9rem;color:var(--muted);margin-top:12px}
+.moves{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:620px){.moves{grid-template-columns:1fr}}
+.move{border-top:4px solid var(--co)}
+.move .mono{color:var(--co-ink);font-size:.68rem}
+.move h3{margin:4px 0 4px}
+.move p{font-size:.95rem;margin:0}
+.move q{display:block;margin-top:8px;font-style:italic;color:var(--co-ink);font-size:.92rem}
+/* moves: do / don't */
+.move .pm{display:grid;gap:3px;margin-top:8px;font-size:.9rem}
+.move .pm span{padding-left:18px;position:relative}
+.move .pm span::before{position:absolute;left:0;font-family:var(--f-mono);font-weight:600}
+.move .pm .p::before{content:"+";color:var(--ok)}
+.move .pm .m::before{content:"\2212";color:var(--no)}
+.move q{margin-top:4px}
+
 /* close: loop + QR */
 .closer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,3vw,40px);align-items:end;margin-top:24px}
 @media (max-width:760px){.closer{grid-template-columns:1fr}}
@@ -193,7 +221,7 @@ h3{font-size:1.15rem;font-weight:700;font-stretch:90%;line-height:1.2}
     <nav class="dots" id="dots" aria-label="Slides"></nav>
     <div class="ctrl">
       <button class="btn" id="prev" type="button" aria-label="Previous slide">←</button>
-      <span class="counter" id="counter" aria-live="polite">1 / 6</span>
+      <span class="counter" id="counter" aria-live="polite">1 / 7</span>
       <button class="btn" id="next" type="button" aria-label="Next slide">→</button>
       <a class="btn" href="https://annanlerner.github.io/sst-colombia-briefing/notes.html">Notes</a>
     </div>
@@ -366,6 +394,28 @@ h3{font-size:1.15rem;font-weight:700;font-stretch:90%;line-height:1.2}
         <p class="note" style="margin-top:16px;max-width:70ch">Built with AI: Claude (Anthropic) for research and the page, Higgsfield for the video. We wrote the briefs, checked every number and own the result. Sources and full AI disclosure in the <a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html">notes</a>.</p>
       </div>
       <figure class="qr"><div id="qr" role="img" aria-label="QR code to annanlerner.github.io/sst-colombia-briefing"></div><figcaption>Scan to open this pitch</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · CULTURE TIPS -->
+<section class="slide" id="culture" data-title="Culture tips" data-p="culture">
+  <div class="wrap">
+    <div class="head"><div><p class="kicker mono">Culture tips · how to sell it in Colombia</p><h2>Four moves, with a do and a don't each.</h2></div></div>
+    <div class="split" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)">
+      <div>
+        <div class="legend"><span><i style="background:var(--il)"></i>Israel</span><span><i style="background:var(--co)"></i>Colombia</span><span class="note" style="font-weight:400">Hofstede, 0–100<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-16">[16]</a></sup></span></div>
+        <div class="dim"><span>Hierarchy</span><div class="bars"><div class="b il"><div class="track"><div class="fill" style="--v:13"></div></div><b>13</b></div><div class="b co"><div class="track"><div class="fill" style="--v:67"></div></div><b>67</b></div></div></div>
+        <div class="dim"><span>Individualism</span><div class="bars"><div class="b il"><div class="track"><div class="fill" style="--v:54"></div></div><b>54</b></div><div class="b co"><div class="track"><div class="fill" style="--v:13"></div></div><b>13</b></div></div></div>
+        <div class="dim"><span>Avoiding risk</span><div class="bars"><div class="b il"><div class="track"><div class="fill" style="--v:81"></div></div><b>81</b></div><div class="b co"><div class="track"><div class="fill" style="--v:80"></div></div><b>80</b></div></div></div>
+        <p class="facts"><b>GLOBE:</b> Colombia in the Latin America cluster, Israel in Latin Europe.<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-17">[17]</a></sup> <b>CIA (2025 archive):</b> 49.6M people; 98.9% speak Spanish.<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-13">[13]</a></sup> <b>Also read:</b> Gibson (2021); Morrison &amp; Conaway (2012).<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-22">[22]</a><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-23">[23]</a></sup></p>
+      </div>
+      <div class="grid moves">
+        <div class="move card"><span class="mono">Move 1 · Relationships</span><h3>Coffee before contract</h3><q>"¿Un tintico?"</q><p class="pm"><span class="p">Arrive through a warm intro</span><span class="m">Open with the price</span></p></div>
+        <div class="move card"><span class="mono">Move 2 · Directness</span><h3>Hear the soft no</h3><q>"Lo vamos a revisar" = not now</q><p class="pm"><span class="p">Confirm on WhatsApp that week</span><span class="m">Correct anyone in front of their team</span></p></div>
+        <div class="move card"><span class="mono">Move 3 · Hierarchy</span><h3>Match rank with rank</h3><q>"Ingeniero Rodríguez, mucho gusto."</q><p class="pm"><span class="p">Send someone senior</span><span class="m">Rotate a new face onto the account</span></p></div>
+        <div class="move card"><span class="mono">Move 4 · Certainty</span><h3>Sell certainty, in Spanish</h3><q>Both score ~80 on avoiding risk</q><p class="pm"><span class="p">Spanish deck, local partner, pilot guarantee</span><span class="m">Promise what isn't proven yet</span></p></div>
+      </div>
     </div>
   </div>
 </section>
