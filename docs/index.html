@@ -82,7 +82,7 @@ h3{font-size:1.15rem;font-weight:700;font-stretch:90%;line-height:1.2}
 .note{font-size:.9rem;color:var(--muted)}
 
 /* title slide */
-.hero h1{font-size:clamp(2.8rem,7.5vw,5.4rem);font-weight:900;font-stretch:72%;line-height:.9;letter-spacing:-.02em;max-width:16ch}
+.hero h1{font-size:clamp(2.6rem,6.2vw,5rem);font-weight:900;font-stretch:72%;line-height:.9;letter-spacing:-.02em;max-width:16ch}
 .hero h1 em{font-style:normal;color:var(--co-ink)}
 .hero h1 .expand{display:block;font-family:var(--f-mono);font-size:.22em;font-weight:600;font-stretch:100%;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;margin-top:.45em;color:var(--muted)}
 .hero h1 .tagline{display:block;font-size:.46em;font-weight:700;font-stretch:80%;line-height:1.1;letter-spacing:0;margin-top:.35em;color:var(--muted)}
@@ -98,7 +98,7 @@ h3{font-size:1.15rem;font-weight:700;font-stretch:90%;line-height:1.2}
 .pillar span{font-size:.92rem;color:var(--muted)}
 
 /* title diagram */
-.sld{max-width:1180px;margin:22px 0 0;overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.sld{max-width:min(1180px,110svh);margin:22px 0 0;overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .sld svg{display:block;min-width:660px;width:100%;height:auto}
 .sld text{font-family:var(--f-mono);font-size:12px;fill:var(--muted);letter-spacing:.04em}
 .sld .t-strong{fill:var(--ink);font-weight:600}
@@ -238,8 +238,8 @@ h3{font-size:1.15rem;font-weight:700;font-stretch:90%;line-height:1.2}
     <div class="head"><p class="kicker mono">Business Without Borders</p></div>
     <h1>SolarEdge SST<span class="expand">Solid-State Transformer</span><span class="tagline">Step down the <em>voltage.</em></span></h1>
     <p class="lede">SolarEdge's solid-state transformer turns medium-voltage grid power into the 800-volt DC that AI racks need, in one step. Colombia's data centers are short on power. The SST wastes less of it.</p>
-    <figure class="sld" aria-label="Diagram: the SST converts medium-voltage AC from the grid to 800 volt DC for AI racks.">
-      <svg viewBox="0 0 960 128" role="img">
+    <figure class="sld" aria-label="Diagram: the SST converts medium-voltage AC to 800 volt DC; the team converts Israeli directness into Colombian trust.">
+      <svg viewBox="0 0 960 236" role="img">
         <text x="24" y="30" class="t-strong">GRID · MV AC 13.8–34.5 kV</text>
         <path class="ac" d="M24 72 Q41.5 44 59 72 T94 72 T129 72 T164 72 T199 72 T234 72 T269 72 T304 72"/>
         <rect class="box" x="322" y="40" width="156" height="64" rx="4"/>
@@ -255,6 +255,16 @@ h3{font-size:1.15rem;font-weight:700;font-stretch:90%;line-height:1.2}
         </g>
         <text x="863" y="30" text-anchor="middle" class="t-strong">AI RACKS</text>
 
+
+        <line class="sep" x1="24" y1="128" x2="940" y2="128"/>
+
+        <text x="24" y="158" class="t-strong">TEL AVIV · DUGRI, FAST, DIRECT</text>
+        <path class="ac" d="M24 196 L44 176 L64 216 L84 172 L104 220 L124 176 L144 214 L164 170 L184 218 L204 178 L224 212 L244 172 L264 220 L284 178 L304 196"/>
+        <rect class="box" x="322" y="164" width="156" height="64" rx="4"/>
+        <text x="400" y="194" text-anchor="middle" class="t-big">YOU</text>
+        <text x="400" y="215" text-anchor="middle">the converter</text>
+        <text x="498" y="158" class="t-strong">BOGOTÁ · CONFIANZA, TIME, PEOPLE</text>
+        <path class="dc" d="M478 196 Q528 186 578 196 T678 196 T778 196 T878 196 T940 196"/>
       </svg>
     </figure>
     <nav class="pillars" aria-label="Pitch parts">
