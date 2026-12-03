@@ -94,6 +94,10 @@ h3{font-size:1.15rem;font-weight:700;font-stretch:90%;line-height:1.2}
 .pillar:hover{border-color:var(--ink);border-top-color:var(--c)}
 .pillar b{font-family:var(--f-display);font-stretch:88%;font-size:1.1rem;display:block;color:var(--c)}
 .pillar span{font-size:.92rem;color:var(--muted)}
+.seco{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(12px,2.4vh,28px)}
+.seco .card{padding:10px 14px;border-top:4px solid var(--ok)}
+.seco .v{color:var(--ink)}
+@media (max-width:900px){.seco{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* title diagram */
 .sld{max-width:min(1180px,100svh);margin:clamp(12px,2vh,22px) 0 0;overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
@@ -285,11 +289,12 @@ img.avatar{object-fit:cover;border:2px solid var(--il);background:var(--il-soft)
         <path class="dc" d="M478 196 Q528 186 578 196 T678 196 T778 196 T878 196 T940 196"/>
       </svg>
     </figure>
-    <nav class="pillars" aria-label="Pitch parts">
-      <a class="pillar" href="#company" style="--c:var(--il)"><b>Company</b><span>Team names, photos, simulated roles</span></a>
-      <a class="pillar" href="#product" style="--c:var(--ok)"><b>Product</b><span>Why this Israeli company + the SST</span></a>
-      <a class="pillar" href="#market" style="--c:var(--co-ink)"><b>The numbers</b><span>The market and the 99%</span></a>
-    </nav>
+    <div class="seco" aria-label="SolarEdge in numbers">
+      <div class="num card"><span class="v">US$1.18B</span><p>revenue in 2025, up 31% on 2024<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-25">[25]</a></sup></p></div>
+      <div class="num card"><span class="v">60.1 GW</span><p>of systems shipped worldwide<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-24">[24]</a></sup></p></div>
+      <div class="num card"><span class="v">145+</span><p>countries with SolarEdge installations<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-24">[24]</a></sup></p></div>
+      <div class="num card"><span class="v">3,200+</span><p>employees; Israeli, founded 2006, on Nasdaq<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-24">[24]</a></sup></p></div>
+    </div>
   </div>
 </section>
 
