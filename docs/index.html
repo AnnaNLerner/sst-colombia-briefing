@@ -98,11 +98,12 @@ h3{font-size:1.15rem;font-weight:700;font-stretch:90%;line-height:1.2}
 .pillar span{font-size:.92rem;color:var(--muted)}
 .seco{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(12px,2.4vh,28px)}
 .seco .card{padding:10px 14px;border-top:4px solid var(--ok)}
-.seco .v{color:var(--ink)}
+.seco .v{color:var(--ink);font-size:clamp(1.5rem,2.4vw,2rem)}
+.seco p{margin-top:.2em}
 @media (max-width:900px){.seco{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* title diagram */
-.sld{max-width:min(1180px,100svh);margin:clamp(12px,2vh,22px) 0 0;overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.sld{max-width:min(1180px,92svh);margin:clamp(12px,2vh,22px) 0 0;overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .sld svg{display:block;min-width:660px;width:100%;height:auto}
 .sld text{font-family:var(--f-mono);font-size:12px;fill:var(--muted);letter-spacing:.04em}
 .sld .t-strong{fill:var(--ink);font-weight:600}
