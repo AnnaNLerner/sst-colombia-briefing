@@ -37,10 +37,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);fo
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
 a{color:var(--il);text-underline-offset:2px}
 a:focus-visible{outline:2px solid var(--co);outline-offset:2px;border-radius:3px}
-.wrap{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px),3vw);padding-right:max(16px,env(safe-area-inset-right,0px),3vw)}
 .mono{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.07em;text-transform:uppercase}
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;align-items:center;gap:14px;min-height:56px;max-width:1100px}
+.bar .wrap{display:flex;align-items:center;gap:14px;min-height:56px}
 .bar b{font-family:var(--f-display);font-stretch:80%;font-size:1rem;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar nav{display:flex;gap:14px;font-size:.9rem;flex-wrap:wrap}
 .bar nav a{color:var(--muted);text-decoration:none}
@@ -92,7 +92,7 @@ footer{padding-block:28px 44px;color:var(--muted);font-size:.88rem}
 
 <main class="wrap">
   <header class="top">
-    <p class="mono kick">Business Without Borders · Assignment #1, Part 2</p>
+    <p class="mono kick">Business Without Borders</p>
     <h1>Notes for the 6-slide pitch</h1>
     <p class="lede">What to say on each slide, answers for the mentor's questions, the key facts, what is still ours to fill, every source, and how we used AI.</p>
   </header>
@@ -101,21 +101,21 @@ footer{padding-block:28px 44px;color:var(--muted);font-size:.88rem}
     <h2>Speaker notes</h2>
     <div class="slide"><div class="t">Slide 1</div><div><h3>Title · Step down the voltage</h3>
       <p>Open on the diagram. The SST turns raw grid power into the 800-volt DC that AI racks use. An Israeli team has to do the same with its style: direct and fast in Tel Aviv, patient and personal in Bogotá.</p>
-      <p class="say">"Our pitch has three parts: the company, the product, and how to sell it in Colombia."</p></div></div>
+      <p class="say">"Our pitch has three parts: the company, the product, and the numbers behind the deal."</p></div></div>
     <div class="slide"><div class="t">Slide 2</div><div><h3>Company · Team and why SolarEdge</h3>
       <p>Introduce the five simulated roles in one line each. Then the reasons: Israeli, founded 2006, Nasdaq-listed with real revenue; DC power is its home turf; co-author with NVIDIA of the 800 VDC framework.<sup><a href="#src-2">[2]</a></sup></p>
       <p class="say">"We chose SolarEdge because it's an Israeli company with real revenue and a product for the hottest market in tech: power for AI data centers."</p></div></div>
     <div class="slide"><div class="t">Slide 3</div><div><h3>Product · The SST and why Colombia now</h3>
       <p>Play the 48-second video, or talk over it. Then three numbers: 400+ MW of planned data centers;<sup><a href="#src-7">[7]</a></sup> guaranteed supply 2.3% below demand in 2026;<sup><a href="#src-12">[12]</a></sup> the free trade deal back since October 2026.<sup><a href="#src-14">[14]</a></sup> Close on honesty: not yet proven in a live data center, so we ask for a pilot.</p>
       <p class="say">"Bogotá has the demand. It's short on megawatts. A converter that wastes less of them sells itself."</p></div></div>
-    <div class="slide"><div class="t">Slide 4</div><div><h3>Culture tips · Four moves</h3>
-      <p>Point to the two biggest gaps on the chart: hierarchy (13 vs. 67) and individualism (54 vs. 13). Our shared ground is avoiding risk (both about 80).<sup><a href="#src-16">[16]</a></sup> Then one sentence per move, reading its Spanish phrase aloud.</p>
-      <p class="say">"Coffee before contract. Hear the soft no. Match rank with rank. Sell certainty, in Spanish."</p></div></div>
-    <div class="slide"><div class="t">Slide 5</div><div><h3>AI vs. the room</h3>
-      <p>The AI briefing was our map; the diplomats were the territory. What was confirmed, what only the room knew, and what the AI flattened. Then Tool #1, our thank-you ceremony and Prof. Hashai's lecture.</p>
-      <p class="say">"The AI got the rules right. The people in the room told us how the meeting actually works."</p></div></div>
-    <div class="slide"><div class="t">Slide 6</div><div><h3>Plan, ask, and how we built it</h3>
-      <p>Three quarters: warm intros and a first visit; a Spanish technical workshop with a local partner; a paid pilot in one hall. Then the ask. Point to the loop strip and the QR code.</p>
+    <div class="slide"><div class="t">Slide 4</div><div><h3>The market · Colombia in megawatts</h3>
+      <p>Read the two charts. Colombia runs 114 MW of data centers and has 400+ MW in the pipeline, worth about US$3.43B across 52 projects.<sup><a href="#src-7">[7]</a></sup> Bogotá alone: 58 MW operating, 56 MW being built, 300 MW planned.<sup><a href="#src-10">[10]</a></sup> The market grows about 21% a year, from US$450M in 2025 to US$1.44B in 2031 (our calculation of the rate from those two figures).<sup><a href="#src-10">[10]</a></sup> Name the buyers: ODATA plans 224 MW, Scala's next Bogotá site is 24 MW.<sup><a href="#src-7">[7]</a><a href="#src-9">[9]</a></sup></p>
+      <p class="say">"Colombia's data-center capacity could more than quadruple. Every one of those megawatts needs power conversion."</p></div></div>
+    <div class="slide"><div class="t">Slide 5</div><div><h3>Why they buy · power is the brake</h3>
+      <p>The grid can't keep up: guaranteed supply is 2.3% below demand in 2026 and 6.8% below by 2030;<sup><a href="#src-12">[12]</a></sup> new transmission lines run 55 months late on average;<sup><a href="#src-12">[12]</a></sup> Bogotá's operator says it couldn't accept new large loads for "a couple of years".<sup><a href="#src-11">[11]</a></sup> Then the efficiency chart: today's AC chain loses 10–30%; with an SST, 94–97%; fully DC-native, about 99% (SolarEdge's analysis).<sup><a href="#src-1">[1]</a></sup> Finish on our arithmetic: on 400 MW, going from 94% to 97% saves about 12 MW, more than Bogotá's biggest running data center (Ascenty, 10 MW).<sup><a href="#src-9">[9]</a></sup></p>
+      <p class="say">"When megawatts are scarce, the cheapest megawatt is the one you stop wasting."</p></div></div>
+    <div class="slide"><div class="t">Slide 6</div><div><h3>The offer · and our ask</h3>
+      <p>Three quarters: introductions to ODATA and Scala (248 MW planned between them); a sizing workshop in Spanish with a Colombian partner, including the RETIE certification path; a paid pilot on one 2 MW row, matching NVIDIA's 800 VDC row power due in 2027,<sup><a href="#src-6">[6]</a></sup> with a measured efficiency guarantee and an exit clause. Then the ask and the QR code.</p>
       <p class="say">"Our ask: two introductions to data-center operators in Bogotá."</p></div></div>
   </section>
 
@@ -129,13 +129,17 @@ footer{padding-block:28px 44px;color:var(--muted);font-size:.88rem}
       <dt>What does "400+ MW" mean?</dt>
       <dd>Megawatts of data-center capacity in Colombia's project pipeline (about US$3.43B), against roughly 114 MW running today.<sup><a href="#src-7">[7]</a></sup> A pipeline counts planned projects; not all will be built, and power is what could stop some.</dd>
       <dt>Who is Acolgen?</dt>
-      <dd>Colombia's association of power-generation companies. The −2.3% is its figure, built on data from XM, the grid and market operator.<sup><a href="#src-12">[12]</a></sup> It is an industry lobby, so we also cite reports of projects in Bogotá slowed for lack of power.<sup><a href="#src-10">[10]</a><a href="#src-11">[11]</a></sup></dd>
+      <dd>Colombia's association of power-generation companies. The −2.3% (2026) and −6.8% (2030) are its figures, built on data from XM, the grid and market operator.<sup><a href="#src-12">[12]</a></sup> It is an industry lobby, so we also cite reports of projects in Bogotá slowed for lack of power.<sup><a href="#src-10">[10]</a><a href="#src-11">[11]</a></sup></dd>
       <dt>What is Infineon SiC?</dt>
       <dd>Infineon is a large German chipmaker. SiC (silicon carbide) chips handle high voltage and waste less energy as heat, which makes the SST efficient and compact.<sup><a href="#src-4">[4]</a><a href="#src-5">[5]</a></sup> A big-name partner also lowers the risk for a cautious buyer.</dd>
       <dt>What is RETIE?</dt>
       <dd>Colombia's mandatory technical regulation for electrical installations, from the Ministry of Mines and Energy. Equipment needs a certificate of conformity and installations need an inspection before they are energized. How RETIE classifies a solid-state transformer must be checked with a Colombian certification body.</dd>
-      <dt>What is "¿Un tintico?"</dt>
-      <dd>"A little coffee?" In Colombia <i>tinto</i> means a small black coffee. Saying yes is part of building trust before business.</dd>
+      <dt>Where does the 12 MW come from?</dt>
+      <dd>Our arithmetic, not a SolarEdge claim. To deliver 400 MW at 94% efficiency you draw about 425.5 MW from the grid; at 97%, about 412.4 MW. The difference is about 13 MW; we round down to 12. It assumes the whole pipeline is built and uses SST-based power.<sup><a href="#src-1">[1]</a><a href="#src-7">[7]</a></sup></dd>
+      <dt>Slide 3 says &gt;99%, slide 5 says 94–97%. Which is it?</dt>
+      <dd>Different things. &gt;99% is the design target for the SST unit itself.<sup><a href="#src-4">[4]</a></sup> 94–97% is SolarEdge's estimate for the whole grid-to-chip chain once an SST is used; about 99% is the chain once everything is DC-native.<sup><a href="#src-1">[1]</a></sup></dd>
+      <dt>Why do the Bogotá and Colombia numbers differ?</dt>
+      <dd>Different sources and scopes: 114 MW is all of Colombia (Industrial Info);<sup><a href="#src-7">[7]</a></sup> 58 MW is Bogotá only (Cushman &amp; Wakefield, via Portafolio).<sup><a href="#src-10">[10]</a></sup> Both are 2026 figures.</dd>
       <dt>Isn't Israel a sensitive topic in Colombia?</dt>
       <dd>Ties were cut in May 2024 and restored in 2026: the free trade agreement returned on 13 October and an embassy opened in Jerusalem a day later.<sup><a href="#src-14">[14]</a><a href="#src-15">[15]</a></sup> Public opinion is still split, so we keep to energy and technology and let the host raise politics.</dd>
       <dt>Who would actually buy it?</dt>
@@ -150,13 +154,17 @@ footer{padding-block:28px 44px;color:var(--muted);font-size:.88rem}
       <tbody>
         <tr><td>SST input / output</td><td class="n">13.8–34.5 kV AC → 800–1500 VDC</td><td><a href="#src-1">[1]</a><a href="#src-4">[4]</a></td></tr>
         <tr><td>SST efficiency target</td><td class="n">&gt;99%</td><td><a href="#src-4">[4]</a></td></tr>
+        <tr><td>Grid-to-chip efficiency: AC chain / with SST / DC-native</td><td class="n">70–90% / 94–97% / ~99%</td><td><a href="#src-1">[1]</a></td></tr>
         <tr><td>Colombia data centers running</td><td class="n">114 MW, 34 facilities</td><td><a href="#src-7">[7]</a></td></tr>
-        <tr><td>Project pipeline</td><td class="n">US$3.43B, 400+ MW</td><td><a href="#src-7">[7]</a></td></tr>
-        <tr><td>Market size</td><td class="n">~$450M (2025) → $1.44B (2031)</td><td><a href="#src-8">[8]</a></td></tr>
-        <tr><td>Guaranteed supply vs. demand, 2026</td><td class="n">−2.3%</td><td><a href="#src-12">[12]</a></td></tr>
-        <tr><td>Colombia population; Spanish speakers</td><td class="n">49.6M (2024 est.); 98.9%</td><td><a href="#src-13">[13]</a></td></tr>
-        <tr><td>Hofstede: hierarchy, individualism, avoiding risk (IL / CO)</td><td class="n">13/67 · 54/13 · 81/80</td><td><a href="#src-16">[16]</a></td></tr>
-        <tr><td>GLOBE clusters (CO / IL)</td><td class="n">Latin America / Latin Europe</td><td><a href="#src-17">[17]</a></td></tr>
+        <tr><td>Colombia pipeline</td><td class="n">400+ MW, US$3.43B, 52 projects</td><td><a href="#src-7">[7]</a></td></tr>
+        <tr><td>Bogotá: operating / building / planned</td><td class="n">58 / 56 / 300 MW</td><td><a href="#src-10">[10]</a></td></tr>
+        <tr><td>Market size</td><td class="n">US$450M (2025) → US$1.44B (2031), ~21% a year</td><td><a href="#src-10">[10]</a></td></tr>
+        <tr><td>ODATA planned pipeline</td><td class="n">224 MW, 13 projects</td><td><a href="#src-7">[7]</a></td></tr>
+        <tr><td>Scala SBOGZB02, Bogotá</td><td class="n">24 MW, due Q4 2026</td><td><a href="#src-9">[9]</a></td></tr>
+        <tr><td>Largest running Bogotá data center</td><td class="n">Ascenty Bogotá 1, 10 MW</td><td><a href="#src-9">[9]</a></td></tr>
+        <tr><td>Guaranteed supply vs. demand</td><td class="n">−2.3% (2026) → −6.8% (2030)</td><td><a href="#src-12">[12]</a></td></tr>
+        <tr><td>Average transmission-line delay</td><td class="n">55 months</td><td><a href="#src-12">[12]</a></td></tr>
+        <tr><td>NVIDIA 800 VDC row power</td><td class="n">up to 2 MW per row, 2027</td><td><a href="#src-6">[6]</a></td></tr>
         <tr><td>Israel–Colombia FTA reinstated</td><td class="n">13 Oct 2026</td><td><a href="#src-14">[14]</a></td></tr>
       </tbody>
     </table></div>
@@ -164,19 +172,20 @@ footer{padding-block:28px 44px;color:var(--muted);font-size:.88rem}
 
   <section class="part" id="todo">
     <h2>Still ours to fill</h2>
+    <p class="note" style="color:var(--muted);margin:0 0 12px">The culture items are no longer on the slides. Keep them ready in case the mentor asks.</p>
     <ul class="todo">
-      <li><b>Missing (slide 5):</b> what Colombia's ambassador told us about introductions, email-then-call, the profile to bring, food, and who else is invited.</li>
-      <li><b>Tool #1 (slide 5):</b> what we read between the lines of the diplomats' talks: dress code, focus areas, history vs. business, deck style and colors, lecturing style, Q&amp;A, mingling, delegation, small details.</li>
-      <li><b>Tool #2 (slide 5):</b> our 2–3 minute thank-you ceremony: what we learned about the diplomat, the gift and how it joins Colombian symbols with Israeli heritage, the photo or clip.</li>
-      <li><b>Prof. Niron Hashai (slide 5):</b> the theoretical pillar from "Business and Culture" we apply to Colombia.</li>
+      <li><b>Missing:</b> what Colombia's ambassador told us about introductions, email-then-call, the profile to bring, food, and who else is invited.</li>
+      <li><b>Tool #1:</b> what we read between the lines of the diplomats' talks: dress code, focus areas, history vs. business, deck style and colors, lecturing style, Q&amp;A, mingling, delegation, small details.</li>
+      <li><b>Tool #2:</b> our 2–3 minute thank-you ceremony: what we learned about the diplomat, the gift and how it joins Colombian symbols with Israeli heritage, the photo or clip.</li>
+      <li><b>Prof. Niron Hashai:</b> the theoretical pillar from "Business and Culture" we apply to Colombia.</li>
       <li><b>Course books:</b> one insight each from Gibson (2021) and Morrison &amp; Conaway (2012).<a href="#src-22">[22]</a><a href="#src-23">[23]</a></li>
-      <li><b>Team (slide 2):</b> square headshots for all five, and one line on how the team reaches SolarEdge management.</li>
+      <li><b>Team:</b> square headshots for all five, and one line on how the team reaches SolarEdge management.</li>
     </ul>
   </section>
 
   <section class="part" id="sources">
     <h2>Sources</h2>
-    <p class="note" style="color:var(--muted);margin:0 0 12px">Culture sources describe tendencies, not rules. Company figures are SolarEdge's own targets. Dialogue on the slides is illustrative.</p>
+    <p class="note" style="color:var(--muted);margin:0 0 12px">Company figures are SolarEdge's own targets and estimates. Numbers marked "our arithmetic" are our own calculation from the cited figures. Culture sources describe tendencies, not rules.</p>
     <ol class="sources">
       <li id="src-1">pv magazine, "SolarEdge outlines path to 800 V (DC) data center infrastructure," Apr 2026. <a href="https://www.pv-magazine.com/2026/04/01/solaredge-outlines-path-to-800-v-dc-data-center-infrastructure/">pv-magazine.com</a></li>
       <li id="src-2">Business Wire, "SolarEdge advances full DC powertrain for AI data centers, publishes 800 VDC protection framework with NVIDIA," 10 Sep 2026. <a href="https://www.financialcontent.com/article/bizwire-2026-9-10-solaredge-advances-full-dc-powertrain-for-ai-data-centers-publishes-800-vdc-protection-framework-with-nvidia">financialcontent.com</a></li>

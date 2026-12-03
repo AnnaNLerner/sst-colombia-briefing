@@ -5,13 +5,13 @@
 <title>SST Colombia Briefing</title>
 <meta name="robots" content="noindex, nofollow, noimageindex">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="A 3-5 minute pitch: SolarEdge's solid-state transformer for AI data centers, from Israel to Colombia, with business-culture tips.">
+<meta name="description" content="A pitch: SolarEdge's solid-state transformer for AI data centers in Colombia, with the market numbers and a pilot offer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-/* Layout: a six-slide pitch deck on one page, one slide per screen. The three assignment parts
-   keep the course's colors: Company = blue, Product = green, Culture tips = gold. */
+/* Layout: a six-slide pitch deck on one page, one slide per screen.
+   Colors: Company = blue, Product = green, Market & value = gold. */
 :root{
   --bg:#F3F5F8; --surface:#FFFFFF; --ink:#0E1A2B; --muted:#56637A; --line:#D5DCE6;
   --il:#1C5CCB; --il-soft:#E3ECFB;
@@ -42,7 +42,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);fo
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
 a{color:var(--il);text-underline-offset:2px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--co);outline-offset:2px;border-radius:3px}
-.wrap{width:100%;max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{width:100%;max-width:1640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px),3vw);padding-right:max(16px,env(safe-area-inset-right,0px),3vw)}
 .mono{font-family:var(--f-mono);font-size:.76rem;letter-spacing:.07em;text-transform:uppercase}
 sup a{font-family:var(--f-mono);font-size:.66rem;text-decoration:none}
 
@@ -53,7 +53,7 @@ sup a{font-family:var(--f-mono);font-size:.66rem;text-decoration:none}
 .bar-title span{color:var(--muted);font-weight:500}
 .dots{display:flex;gap:6px}
 .dots a{width:28px;height:6px;border-radius:3px;background:var(--line);display:block}
-.dots a[data-p="company"]{--c:var(--il)} .dots a[data-p="product"]{--c:var(--ok)} .dots a[data-p="culture"]{--c:var(--co)} .dots a{--c:var(--ink)}
+.dots a[data-p="company"]{--c:var(--il)} .dots a[data-p="product"]{--c:var(--ok)} .dots a[data-p="market"]{--c:var(--co)} .dots a{--c:var(--ink)}
 .dots a[aria-current="true"]{background:var(--c)}
 .ctrl{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .btn{font:600 .85rem/1 var(--f-body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px;padding:8px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
@@ -67,10 +67,10 @@ sup a{font-family:var(--f-mono);font-size:.66rem;text-decoration:none}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 .kicker{display:flex;align-items:center;gap:10px;margin:0 0 10px;color:var(--muted)}
 .kicker::before{content:"";width:26px;height:4px;border-radius:2px;background:var(--pc,var(--ink))}
-.slide[data-p="company"]{--pc:var(--il)} .slide[data-p="product"]{--pc:var(--ok)} .slide[data-p="culture"]{--pc:var(--co)}
+.slide[data-p="company"]{--pc:var(--il)} .slide[data-p="product"]{--pc:var(--ok)} .slide[data-p="market"]{--pc:var(--co)}
 .time{font-family:var(--f-mono);font-size:.75rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
 h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
-h2{font-size:clamp(1.9rem,3.6vw,2.9rem);font-weight:800;font-stretch:78%;line-height:1.04;letter-spacing:-.01em;max-width:24ch}
+h2{font-size:clamp(1.9rem,3.6vw,2.9rem);font-weight:800;font-stretch:78%;line-height:1.04;letter-spacing:-.01em;max-width:32ch}
 h3{font-size:1.15rem;font-weight:700;font-stretch:90%;line-height:1.2}
 .grid{display:grid;gap:16px}
 .grid > *{min-width:0}
@@ -98,7 +98,7 @@ h3{font-size:1.15rem;font-weight:700;font-stretch:90%;line-height:1.2}
 .pillar span{font-size:.92rem;color:var(--muted)}
 
 /* title diagram */
-.sld{margin:22px 0 0;overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.sld{max-width:1180px;margin:22px 0 0;overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .sld svg{display:block;min-width:660px;width:100%;height:auto}
 .sld text{font-family:var(--f-mono);font-size:12px;fill:var(--muted);letter-spacing:.04em}
 .sld .t-strong{fill:var(--ink);font-weight:600}
@@ -141,70 +141,38 @@ h3{font-size:1.15rem;font-weight:700;font-stretch:90%;line-height:1.2}
 .num p{font-size:.88rem;color:var(--muted);margin:.35em 0 0}
 .honest{border:1px solid var(--co);background:var(--co-soft);border-radius:8px;padding:12px 14px;font-size:.95rem}
 
-/* culture */
-.legend{display:flex;gap:16px;flex-wrap:wrap;font-weight:600;font-size:.92rem;margin-bottom:6px}
-.legend i{width:12px;height:12px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:-1px}
-.dim{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
-.dim:last-of-type{border-bottom:1px solid var(--line)}
-.dim > span{font-weight:700;font-size:.95rem}
-.bars{display:grid;gap:4px}
-.b{display:grid;grid-template-columns:1fr 2.2em;gap:8px;align-items:center}
-.track{height:10px;background:var(--line);border-radius:2px;overflow:hidden}
-.fill{height:100%;width:calc(var(--v) * 1%)}
-.b.il .fill{background:var(--il)} .b.co .fill{background:var(--co)}
-.b b{font-family:var(--f-mono);font-size:.8rem;text-align:right}
-.facts{font-size:.9rem;color:var(--muted);margin-top:12px}
-.moves{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media (max-width:620px){.moves{grid-template-columns:1fr}}
-.move{border-top:4px solid var(--co)}
-.move .mono{color:var(--co-ink);font-size:.68rem}
-.move h3{margin:4px 0 4px}
-.move p{font-size:.95rem;margin:0}
-.move q{display:block;margin-top:8px;font-style:italic;color:var(--co-ink);font-size:.92rem}
-.todo{border:1.5px dashed var(--todo);background:var(--todo-soft);border-radius:8px;padding:14px 16px}
-.todo .mono{color:var(--todo);display:block;margin-bottom:4px}
-.todo p{margin:0;font-size:.95rem}
-.dd{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media (max-width:620px){.dd{grid-template-columns:1fr}}
-.dd h3{padding-bottom:6px;border-bottom:2px solid currentColor;margin-bottom:4px}
-.dd .do h3{color:var(--ok)} .dd .dont h3{color:var(--no)}
-.dd ul{list-style:none;margin:0;padding:0}
-.dd li{padding:7px 0 7px 22px;border-bottom:1px solid var(--line);position:relative;font-size:.95rem}
-.dd li::before{position:absolute;left:2px;top:6px;font-family:var(--f-mono);font-weight:600}
-.dd .do li::before{content:"+";color:var(--ok)} .dd .dont li::before{content:"\2212";color:var(--no)}
-
-/* moves: do / don't */
-.move .pm{display:grid;gap:3px;margin-top:8px;font-size:.9rem}
-.move .pm span{padding-left:18px;position:relative}
-.move .pm span::before{position:absolute;left:0;font-family:var(--f-mono);font-weight:600}
-.move .pm .p::before{content:"+";color:var(--ok)}
-.move .pm .m::before{content:"\2212";color:var(--no)}
-.move q{margin-top:4px}
-
-/* AI vs. the room */
-.checks{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px}
-.tools{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media (max-width:820px){.checks,.tools{grid-template-columns:1fr}}
-.check{border-radius:8px;padding:14px 16px;border-top:4px solid var(--c);background:var(--bg)}
-.slide:nth-of-type(odd) .check{background:var(--surface)}
-.check.ok{--c:var(--ok)} .check.miss{--c:var(--co)} .check.flat{--c:var(--il)}
-.check .mono{color:var(--c);display:block;margin-bottom:6px;font-weight:600}
-.check.miss .mono{color:var(--co-ink)}
-.check p{margin:0;font-size:.95rem}
-.check .fill{margin-top:8px;color:var(--todo);font-size:.9rem}
+/* market & value */
+.chart-h{color:var(--muted);margin:0 0 10px}
+.mw{display:grid;gap:10px}
+.mwrow{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;align-items:center}
+.mwrow > span{font-weight:700;font-size:.95rem}
+.mwt{display:flex;align-items:center;gap:10px;min-width:0}
+.mwt i{display:block;height:26px;border-radius:3px;background:var(--c);width:calc(var(--v) * 1%);flex-shrink:0}
+.mwt b{font-family:var(--f-display);font-stretch:80%;font-weight:800;font-size:1.15rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stats3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:620px){.stats,.stats3{grid-template-columns:1fr}}
+.calc{border:1px solid var(--co);background:var(--co-soft);border-radius:8px;padding:14px 16px}
+.calc .mono{color:var(--co-ink);display:block;margin-bottom:4px}
+.calc p{margin:0;font-size:1.02rem}
+.calc b{font-family:var(--f-display);font-stretch:80%;font-weight:900;font-size:1.3rem;color:var(--co-ink)}
+.eff{display:grid;gap:12px}
+.effrow{display:grid;grid-template-columns:9em minmax(0,1fr) 4.6em;gap:12px;align-items:center}
+.effrow > span{font-weight:700;font-size:.95rem}
+.effrow > b{font-family:var(--f-display);font-stretch:80%;font-weight:800;font-size:1.15rem;text-align:right;font-variant-numeric:tabular-nums}
+.efft{position:relative;height:22px;background:var(--line);border-radius:3px}
+.efft i{position:absolute;top:0;bottom:0;left:calc(var(--a) * 1%);width:calc((var(--b) - var(--a)) * 1%);min-width:6px;background:var(--il);border-radius:3px}
+.efft i.sst{background:var(--ok)}
+.effax{margin-top:-4px}
+.axt{position:relative;height:1.2em;font-family:var(--f-mono);font-size:.7rem;color:var(--muted)}
+.axt em{position:absolute;top:0;transform:translateX(-50%);font-style:normal}
+.axt em:first-child{transform:none}
+.axt em:last-child{transform:translateX(-100%)}
+@media (max-width:520px){.effrow{grid-template-columns:6.5em minmax(0,1fr) 4.2em}.mwrow{grid-template-columns:6.5em minmax(0,1fr)}}
 
 /* close: loop + QR */
 .closer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,3vw,40px);align-items:end;margin-top:24px}
 @media (max-width:760px){.closer{grid-template-columns:1fr}}
-.loop{margin-top:18px}
-.loop-h{color:var(--muted);margin:0 0 8px}
-.loop ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;counter-reset:lp}
-@media (max-width:760px){.loop ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.loop li{counter-increment:lp;border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--surface);min-width:0}
-.loop li b{display:block;font-size:.9rem}
-.loop li b::before{content:counter(lp) " · ";font-family:var(--f-mono);font-weight:400;color:var(--muted);font-size:.75rem}
-.loop li span{font-size:.8rem;color:var(--muted);line-height:1.35;display:block}
-.loop-n{margin:8px 0 0}
 .qr{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#FFFFFF}
 .qr #qr{width:168px;height:168px}
 .qr #qr img,.qr #qr canvas{width:168px!important;height:168px!important;display:block}
@@ -219,9 +187,6 @@ h3{font-size:1.15rem;font-weight:700;font-stretch:90%;line-height:1.2}
 .plan p{margin:0;font-size:.95rem}
 .ask{font-family:var(--f-display);font-stretch:80%;font-weight:800;font-size:clamp(1.5rem,2.8vw,2.1rem);line-height:1.15;max-width:30ch;margin:0}
 .ask em{font-style:normal;color:var(--co-ink)}
-.ai{border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:.92rem}
-.ai .mono{color:var(--muted);display:block;margin-bottom:4px}
-.ai p{margin:0}
 </style>
 
 <div class="bar" role="navigation" aria-label="Slide controls">
@@ -273,10 +238,10 @@ h3{font-size:1.15rem;font-weight:700;font-stretch:90%;line-height:1.2}
         <path class="dc" d="M478 196 Q528 186 578 196 T678 196 T778 196 T878 196 T940 196"/>
       </svg>
     </figure>
-    <nav class="pillars" aria-label="Assignment parts">
+    <nav class="pillars" aria-label="Pitch parts">
       <a class="pillar" href="#company" style="--c:var(--il)"><b>Company</b><span>Team names, photos, simulated roles</span></a>
       <a class="pillar" href="#product" style="--c:var(--ok)"><b>Product</b><span>Why this Israeli company + the SST</span></a>
-      <a class="pillar" href="#culture" style="--c:var(--co-ink)"><b>Culture tips</b><span>Business behavior in Colombia</span></a>
+      <a class="pillar" href="#market" style="--c:var(--co-ink)"><b>The numbers</b><span>Market, why they buy, the pilot</span></a>
     </nav>
   </div>
 </section>
@@ -337,71 +302,79 @@ h3{font-size:1.15rem;font-weight:700;font-stretch:90%;line-height:1.2}
   </div>
 </section>
 
-<!-- 4 · CULTURE: MOVES -->
-<section class="slide" id="culture" data-title="Culture tips" data-p="culture">
+<!-- 4 · MARKET -->
+<section class="slide" id="market" data-title="Market" data-p="market">
   <div class="wrap">
-    <div class="head"><div><p class="kicker mono">Culture tips · CIA, GLOBE, Hofstede &amp; class</p><h2>Four moves, with a do and a don't each.</h2></div></div>
-    <div class="split" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)">
+    <div class="head"><div><p class="kicker mono">The market · Colombia in megawatts</p><h2>Colombia's data-center capacity could more than quadruple.</h2></div></div>
+    <div class="split">
       <div>
-        <div class="legend"><span><i style="background:var(--il)"></i>Israel</span><span><i style="background:var(--co)"></i>Colombia</span><span class="note" style="font-weight:400">Hofstede, 0–100<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-16">[16]</a></sup></span></div>
-        <div class="dim"><span>Hierarchy</span><div class="bars"><div class="b il"><div class="track"><div class="fill" style="--v:13"></div></div><b>13</b></div><div class="b co"><div class="track"><div class="fill" style="--v:67"></div></div><b>67</b></div></div></div>
-        <div class="dim"><span>Individualism</span><div class="bars"><div class="b il"><div class="track"><div class="fill" style="--v:54"></div></div><b>54</b></div><div class="b co"><div class="track"><div class="fill" style="--v:13"></div></div><b>13</b></div></div></div>
-        <div class="dim"><span>Avoiding risk</span><div class="bars"><div class="b il"><div class="track"><div class="fill" style="--v:81"></div></div><b>81</b></div><div class="b co"><div class="track"><div class="fill" style="--v:80"></div></div><b>80</b></div></div></div>
-        <p class="facts"><b>GLOBE:</b> Colombia in the Latin America cluster, Israel in Latin Europe.<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-17">[17]</a></sup> <b>CIA (2025 archive):</b> 49.6M people; 98.9% speak Spanish.<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-13">[13]</a></sup> <b>Also read:</b> Gibson (2021); Morrison &amp; Conaway (2012).<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-22">[22]</a><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-23">[23]</a></sup></p>
+        <p class="mono chart-h">Colombia · data-center capacity, MW<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-7">[7]</a></sup></p>
+        <div class="mw">
+          <div class="mwrow"><span>Running today</span><div class="mwt"><i style="--v:22;--c:var(--il)"></i><b>114 MW</b></div></div>
+          <div class="mwrow"><span>Pipeline</span><div class="mwt"><i style="--v:78;--c:var(--co)"></i><b>400+ MW</b></div></div>
+        </div>
+        <p class="mono chart-h" style="margin-top:26px">Bogotá · data-center capacity, MW<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-10">[10]</a></sup></p>
+        <div class="mw">
+          <div class="mwrow"><span>Operating</span><div class="mwt"><i style="--v:11.3;--c:var(--il)"></i><b>58 MW</b></div></div>
+          <div class="mwrow"><span>Building</span><div class="mwt"><i style="--v:10.9;--c:var(--co)"></i><b>56 MW</b></div></div>
+          <div class="mwrow"><span>Planned</span><div class="mwt"><i style="--v:58.4;--c:var(--co)"></i><b>300 MW</b></div></div>
+        </div>
+        <p class="note" style="margin-top:12px">A pipeline counts planned projects; not all will be built. Same scale on both charts.</p>
       </div>
-      <div class="grid moves">
-        <div class="move card"><span class="mono">Move 1 · Relationships</span><h3>Coffee before contract</h3><q>"¿Un tintico?"</q><p class="pm"><span class="p">Arrive through a warm intro</span><span class="m">Open with the price</span></p></div>
-        <div class="move card"><span class="mono">Move 2 · Directness</span><h3>Hear the soft no</h3><q>"Lo vamos a revisar" = not now</q><p class="pm"><span class="p">Confirm on WhatsApp that week</span><span class="m">Correct anyone in front of their team</span></p></div>
-        <div class="move card"><span class="mono">Move 3 · Hierarchy</span><h3>Match rank with rank</h3><q>"Ingeniero Rodríguez, mucho gusto."</q><p class="pm"><span class="p">Send someone senior</span><span class="m">Rotate a new face onto the account</span></p></div>
-        <div class="move card"><span class="mono">Move 4 · Certainty</span><h3>Sell certainty, in Spanish</h3><q>Both score ~80 on avoiding risk</q><p class="pm"><span class="p">Spanish deck, local partner, pilot guarantee</span><span class="m">Promise what isn't proven yet</span></p></div>
+      <div class="grid stats">
+        <div class="num card"><span class="v">US$3.43B</span><p>investment in 52 data-center projects across Colombia<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-7">[7]</a></sup></p></div>
+        <div class="num card"><span class="v">~21% a year</span><p>market growth: US$450M (2025) → US$1.44B (2031)<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-10">[10]</a></sup></p></div>
+        <div class="num card"><span class="v">224 MW</span><p>ODATA's planned pipeline alone, 13 projects incl. the Tenjo campus<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-7">[7]</a></sup></p></div>
+        <div class="num card"><span class="v">24 MW</span><p>Scala's next Bogotá site, due Q4 2026<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-9">[9]</a></sup></p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 5 · CULTURE: FROM CLASS -->
-<section class="slide" id="class" data-title="AI vs. the room" data-p="culture">
+<!-- 5 · WHY THEY BUY -->
+<section class="slide" id="value" data-title="Why they buy" data-p="market">
   <div class="wrap">
-    <div class="head"><div><p class="kicker mono">Culture tips · AI briefing vs. the diplomats</p><h2>AI drew the map. The room corrected it.</h2></div></div>
-    <div class="grid checks">
-      <div class="check ok"><span class="mono">Confirmed</span><p>Hierarchy &amp; titles · relationships first · indirect answers · modest gifts · punctuality. Our four moves held up.</p></div>
-      <div class="check miss"><span class="mono">Missing · only the room knew</span><p>Who introduces you · email, then call · the written profile to bring · food at the meeting · who else is invited.</p><p class="fill">[What Colombia's ambassador told us]</p></div>
-      <div class="check flat"><span class="mono">Flattened</span><p>Hofstede treats Colombia as one. It depends on region (Bogotá is formal, the coast less), generation and company. Odata and Scala are Brazilian-founded: whose culture is in the room?</p></div>
-    </div>
-    <div class="grid tools">
-      <div class="todo"><span class="mono">Tool #1 · Reading the diplomats</span><p>Dress, deck style, colors, history vs. business, Q&amp;A, mingling: [what we noticed]</p></div>
-      <div class="todo"><span class="mono">Tool #2 · Our thank-you ceremony</span><p>[Our 2–3 minutes: the gift, how it joins Colombian symbols and Israeli heritage, the photo]</p></div>
-      <div class="todo"><span class="mono">Prof. Niron Hashai's lecture</span><p>[The theoretical pillar we apply to Colombia]</p></div>
+    <div class="head"><div><p class="kicker mono">Why they buy · power is the brake</p><h2>Colombia is short on megawatts. The SST wastes fewer of them.</h2></div></div>
+    <div class="split">
+      <div class="grid" style="gap:14px">
+        <div class="grid stats3">
+          <div class="num"><span class="v warn">−6.8%</span><p>guaranteed supply vs. demand by 2030, from −2.3% in 2026 (Acolgen, XM data)<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-12">[12]</a></sup></p></div>
+          <div class="num"><span class="v warn">55 months</span><p>average delay on new transmission lines<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-12">[12]</a></sup></p></div>
+          <div class="num"><span class="v warn">~2 years</span><p>Bogotá's grid couldn't take new large loads: "months, if not a couple of years" (Enlaza)<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-11">[11]</a></sup></p></div>
+        </div>
+        <div class="calc">
+          <span class="mono">Our arithmetic</span>
+          <p>On the 400 MW pipeline, lifting power-chain efficiency from 94% to 97% saves about <b>12 MW</b> of grid power. That's more than Bogotá's biggest running data center today (Ascenty, 10 MW).<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-7">[7]</a><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-9">[9]</a></sup></p>
+        </div>
+      </div>
+      <div>
+        <p class="mono chart-h">Grid-to-chip efficiency, by power design (SolarEdge's analysis)<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-1">[1]</a></sup></p>
+        <div class="eff">
+          <div class="effrow"><span>Today's AC chain</span><div class="efft"><i style="--a:0;--b:66.7"></i></div><b>70–90%</b></div>
+          <div class="effrow"><span>UPS moved to DC</span><div class="efft"><i style="--a:70;--b:86.7"></i></div><b>91–96%</b></div>
+          <div class="effrow"><span>With an SST</span><div class="efft"><i class="sst" style="--a:80;--b:90"></i></div><b>94–97%</b></div>
+          <div class="effrow"><span>Fully DC-native</span><div class="efft"><i class="sst" style="--a:96;--b:97.5"></i></div><b>~99%</b></div>
+          <div class="effrow effax" aria-hidden="true"><span></span><div class="axt"><em style="left:0">70%</em><em style="left:33.3%">80%</em><em style="left:66.7%">90%</em><em style="left:100%">100%</em></div><b></b></div>
+        </div>
+        <p class="note" style="margin-top:10px">Today's chain loses 10–30% of input power in conversions.<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-1">[1]</a></sup> Every point saved is power the operator doesn't have to wait for.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 6 · PLAN & ASK -->
-<section class="slide" id="ask" data-title="Plan &amp; ask">
+<!-- 6 · OFFER & ASK -->
+<section class="slide" id="ask" data-title="Offer &amp; ask">
   <div class="wrap">
-    <div class="head"><div><p class="kicker mono">The plan · and our ask</p><h2>From first coffee to a paid pilot in under a year.</h2></div></div>
+    <div class="head"><div><p class="kicker mono">The offer · and our ask</p><h2>A paid pilot on one 2 MW row, inside a year.</h2></div></div>
     <ol class="plan">
-      <li><span class="mono">Q1</span><b>Warm intros &amp; first visit</b><p>Two operators in the Bogotá region, introduced through the bilateral chamber and a local integrator.</p></li>
-      <li><span class="mono">Q2</span><b>Technical workshop in Spanish</b><p>With a Colombian partner: sizing, RETIE path, service plan.</p></li>
-      <li><span class="mono">Q3</span><b>Paid pilot, one hall</b><p>Measured efficiency guarantee and an exit clause.</p></li>
+      <li><span class="mono">Q1 · Intros</span><b>ODATA and Scala</b><p>248 MW planned between them in Colombia.<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-7">[7]</a><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-9">[9]</a></sup> First visit with a local integrator.</p></li>
+      <li><span class="mono">Q2 · Workshop</span><b>Size it, in Spanish</b><p>Load profile, RETIE certification path, service plan with a Colombian partner.</p></li>
+      <li><span class="mono">Q3 · Pilot</span><b>One 2 MW row on 800 VDC</b><p>NVIDIA's 800 VDC row power, due 2027.<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-6">[6]</a></sup> Measured efficiency guarantee and an exit clause.</p></li>
     </ol>
     <div class="closer">
       <div>
         <p class="ask">Our ask: <em>two introductions</em> to data-center operators in Bogotá.</p>
-        <div class="loop" aria-label="How we built this with AI">
-          <p class="mono loop-h">How we built it · the course loop</p>
-          <ol>
-            <li><b>Brief</b><span>"A page like the course kit, SolarEdge SST to Colombia"</span></li>
-            <li><b>Research</b><span>23 sources: CIA, GLOBE, press, SolarEdge</span></li>
-            <li><b>Prototype</b><span>A 16-section briefing</span></li>
-            <li><b>Critique</b><span>"Too long" · "music too AI" · "link broken"</span></li>
-            <li><b>Revise</b><span>6 slides · fixed links · voice tried, dropped</span></li>
-            <li><b>Verify</b><span>Sources checked; CIA → 2025 archive</span></li>
-            <li><b>Publish</b><span>GitHub Pages</span></li>
-            <li><b>Media</b><span>48-second AI video, made in Higgsfield</span></li>
-          </ol>
-          <p class="note loop-n">Claude (Anthropic) did the agent work; Higgsfield made the video. We wrote the briefs, judged every round and own the result. Full AI disclosure and sources in the <a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html">notes</a>.</p>
-        </div>
+        <p class="note" style="margin-top:16px;max-width:70ch">Built with AI: Claude (Anthropic) for research and the page, Higgsfield for the video. We wrote the briefs, checked every number and own the result. Sources and full AI disclosure in the <a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html">notes</a>.</p>
       </div>
       <figure class="qr"><div id="qr" role="img" aria-label="QR code to annanlerner.github.io/sst-colombia-briefing"></div><figcaption>Scan to open this pitch</figcaption></figure>
     </div>
