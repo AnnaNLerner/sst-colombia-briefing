@@ -79,6 +79,13 @@ section.part{padding-block:30px;border-top:1px solid var(--line)}
 .ai{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
 .ai ul{margin:.4em 0 0;padding-left:1.1em}
 .ai li{margin:.25em 0}
+.loop{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;counter-reset:lp}
+@media (max-width:760px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.loop li{counter-increment:lp;border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--bg);min-width:0;margin:0}
+.loop li b{display:block;font-size:.95rem}
+.loop li b::before{content:counter(lp) " · ";font-family:var(--f-mono);font-weight:400;color:var(--muted);font-size:.78rem}
+.loop li span{font-size:.86rem;color:var(--muted);line-height:1.4;display:block}
+.loop li i{font-style:normal;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;color:var(--il);display:block;margin-top:4px}
 footer{padding-block:28px 44px;color:var(--muted);font-size:.88rem}
 </style>
 
@@ -236,6 +243,18 @@ footer{padding-block:28px 44px;color:var(--muted);font-size:.88rem}
         <li><b>The team:</b> chose the company, turned the pitch from culture to sales, wrote and changed the briefs, judged every round ("too long", "music too AI", "link broken", voice tried and dropped), checked the sources, and owns the final result.</li>
         <li><b>Not AI:</b> our observations of the diplomats and our thank-you ceremony (slide 8), and our notes from Prof. Hashai's lecture.</li>
       </ul>
+      <h3 style="margin-top:18px">The loop we ran</h3>
+      <p style="margin:.3em 0 0">The course loop from the AI-workflow class, run on this pitch and its video.</p>
+      <ol class="loop">
+        <li><b>Brief</b><span>"A page like the course kit: SolarEdge SST, Israel to Colombia"</span><i>Team</i></li>
+        <li><b>Research</b><span>23 sources: SolarEdge, NVIDIA, Colombian market and grid data, CIA, GLOBE, Hofstede</span><i>AI tool 1 · Claude</i></li>
+        <li><b>Prototype</b><span>A 16-section briefing, then a 6-slide pitch</span><i>AI tool 1 · Claude</i></li>
+        <li><b>Critique</b><span>"Too long" · "music too AI" · "link broken" · "sell it, don't lecture on culture"</span><i>Team</i></li>
+        <li><b>Revise</b><span>Sales slides 4–6 with numbers; culture tips moved to slides 7–8; bigger text</span><i>AI tool 1 · Claude</i></li>
+        <li><b>Verify</b><span>Numbers re-checked against sources; CIA moved to the 2025 archive; our own arithmetic labelled</span><i>Team + Claude</i></li>
+        <li><b>Publish</b><span>GitHub Pages, unlisted from search engines</span><i>AI tool 1 · Claude</i></li>
+        <li><b>Media</b><span>48-second video from our script. An earlier Claude draft tried new music and a voice; we dropped it.</span><i>AI tool 2 · Higgsfield</i></li>
+      </ol>
     </div>
   </section>
 </main>
