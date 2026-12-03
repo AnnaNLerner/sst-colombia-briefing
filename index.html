@@ -161,6 +161,8 @@ h3{font-size:1.15rem;font-weight:700;font-stretch:90%;line-height:1.2}
 .efft{position:relative;height:22px;background:var(--line);border-radius:3px}
 .efft i{position:absolute;top:0;bottom:0;left:calc(var(--a) * 1%);width:calc((var(--b) - var(--a)) * 1%);min-width:6px;background:var(--il);border-radius:3px}
 .efft i.sst{background:var(--ok)}
+.eff-win > span,.eff-win > b{color:var(--ok)}
+.eff-win > b{font-size:1.5rem}
 .effax{margin-top:-4px}
 .axt{position:relative;height:1.2em;font-family:var(--f-mono);font-size:.7rem;color:var(--muted)}
 .axt em{position:absolute;top:0;transform:translateX(-50%);font-style:normal}
@@ -380,16 +382,16 @@ h3{font-size:1.15rem;font-weight:700;font-stretch:90%;line-height:1.2}
         </div>
         <div class="calc">
           <span class="mono">Our arithmetic</span>
-          <p>On the 400 MW pipeline, lifting power-chain efficiency from 94% to 97% saves about <b>12 MW</b> of grid power. That's more than Bogotá's biggest running data center today (Ascenty, 10 MW).<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-7">[7]</a><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-9">[9]</a></sup></p>
+          <p>On the 400 MW pipeline, going from today's best AC chain (90%) to SolarEdge's 99% saves about <b>40 MW</b> of grid power. That's four times Bogotá's biggest running data center today (Ascenty, 10 MW).<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-7">[7]</a><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-9">[9]</a></sup></p>
         </div>
       </div>
       <div>
         <p class="mono chart-h">Grid-to-chip efficiency, by power design (SolarEdge's analysis)<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-1">[1]</a></sup></p>
         <div class="eff">
           <div class="effrow"><span>Today's AC chain</span><div class="efft"><i style="--a:0;--b:66.7"></i></div><b>70–90%</b></div>
-          <div class="effrow"><span>UPS moved to DC</span><div class="efft"><i style="--a:70;--b:86.7"></i></div><b>91–96%</b></div>
-          <div class="effrow"><span>With an SST</span><div class="efft"><i class="sst" style="--a:80;--b:90"></i></div><b>94–97%</b></div>
-          <div class="effrow"><span>Fully DC-native</span><div class="efft"><i class="sst" style="--a:96;--b:97.5"></i></div><b>~99%</b></div>
+          <div class="effrow"><span>UPS moved to DC</span><div class="efft"><i style="--a:0;--b:86.7"></i></div><b>91–96%</b></div>
+          <div class="effrow"><span>Early SST step</span><div class="efft"><i style="--a:0;--b:90"></i></div><b>94–97%</b></div>
+          <div class="effrow eff-win"><span>SolarEdge SST, all DC</span><div class="efft"><i class="sst" style="--a:0;--b:96.7"></i></div><b>99%</b></div>
           <div class="effrow effax" aria-hidden="true"><span></span><div class="axt"><em style="left:0">70%</em><em style="left:33.3%">80%</em><em style="left:66.7%">90%</em><em style="left:100%">100%</em></div><b></b></div>
         </div>
         <p class="note" style="margin-top:10px">Today's chain loses 10–30% of input power in conversions.<sup><a href="https://annanlerner.github.io/sst-colombia-briefing/notes.html#src-1">[1]</a></sup> Every point saved is power the operator doesn't have to wait for.</p>
